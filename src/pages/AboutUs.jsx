@@ -34,17 +34,17 @@ const MILESTONES = [
 ]
 
 const VALUES = [
-  { icon: UserGroupIcon,        title: 'Client First',      desc: 'Every decision we make is guided by the long-term success and satisfaction of our clients and partners.' },
-  { icon: TruckIcon,            title: 'Reliability',       desc: 'Consistent, on-time deliveries backed by fully insured operations and meticulous cargo handling.' },
-  { icon: GlobeAltIcon,         title: 'Full Coverage',     desc: 'Connecting West to East Malaysia with expert management of all customs documentation and duties.' },
-  { icon: ShieldCheckIcon,      title: 'Professionalism',   desc: 'Our certified logistics team brings expertise and genuine dedication to every shipment we handle.' },
+  { icon: UserGroupIcon, title: 'Client First', desc: 'Every decision we make is guided by the long-term success and satisfaction of our clients and partners.' },
+  { icon: TruckIcon, title: 'Reliability', desc: 'Consistent, on-time deliveries backed by fully insured operations and meticulous cargo handling.' },
+  { icon: GlobeAltIcon, title: 'Full Coverage', desc: 'Connecting West to East Malaysia with expert management of all customs documentation and duties.' },
+  { icon: ShieldCheckIcon, title: 'Professionalism', desc: 'Our certified logistics team brings expertise and genuine dedication to every shipment we handle.' },
 ]
 
 const QUICK_FACTS = [
-  { icon: CalendarDaysIcon,     label: 'Established',  val: '2017' },
-  { icon: GlobeAltIcon,         label: 'Coverage',     val: 'East Malaysia' },
-  { icon: TruckIcon,            label: 'Services',     val: '3+ Core' },
-  { icon: BuildingOffice2Icon,  label: 'Base',         val: 'Klang, Selangor' },
+  { icon: CalendarDaysIcon, label: 'Established', val: '2017' },
+  { icon: GlobeAltIcon, label: 'Coverage', val: 'East Malaysia' },
+  { icon: TruckIcon, label: 'Services', val: '3+ Core' },
+  { icon: BuildingOffice2Icon, label: 'Base', val: 'Klang, Selangor' },
 ]
 
 export default function AboutUs() {

@@ -8,14 +8,14 @@ import WhatsAppFloat from './WhatsAppFloat'
  * The admin area uses its own AdminLayout instead.
  */
 export default function PublicLayout() {
-  return (
-    <div className="flex flex-col min-h-screen">
-      <Navbar />
-      <main className="flex-1">
-        <Outlet />
-      </main>
-      <Footer />
-      <WhatsAppFloat />
-    </div>
-  )
+    return (
+        <div className="flex flex-col min-h-screen">
+            <Navbar />
+            <main className="flex-1">
+                <Outlet />
+            </main>
+            <Footer />
+            <WhatsAppFloat />
+        </div>
+    )
 }

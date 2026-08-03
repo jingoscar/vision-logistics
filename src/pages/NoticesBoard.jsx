@@ -32,9 +32,8 @@ export default function NoticesBoard() {
             {NOTICES.map((n) => (
               <article
                 key={n.id}
-                className={`relative bg-white rounded-2xl border p-7 hover:shadow-xl transition-shadow duration-300 ${
-                  n.urgent ? 'border-red-200 bg-red-50/30' : 'border-slate-100'
-                }`}
+                className={`relative bg-white rounded-2xl border p-7 hover:shadow-xl transition-shadow duration-300 ${n.urgent ? 'border-red-200 bg-red-50/30' : 'border-slate-100'
+                  }`}
               >
                 {n.urgent && (
                   <span className="absolute top-4 right-4 bg-red-600 text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full">

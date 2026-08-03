@@ -30,18 +30,18 @@ function App() {
       <Routes>
         {/* ── Public site ── */}
         <Route element={<PublicLayout />}>
-          <Route path="/"                      element={<Home />} />
-          <Route path="/about"                 element={<AboutUs />} />
-          <Route path="/services"              element={<Services />} />
-          <Route path="/services/sea-freight"  element={<SeaFreight />} />
-          <Route path="/services/air-freight"  element={<AirFreight />} />
-          <Route path="/services/warehousing"  element={<Warehousing />} />
-          <Route path="/sailing-schedule"      element={<SailingSchedule />} />
-          <Route path="/lead-time"             element={<LeadTime />} />
-          <Route path="/notices"               element={<NoticesBoard />} />
-          <Route path="/contact"               element={<ContactUs />} />
-          <Route path="/mockups"               element={<LogoMockups />} />
-          <Route path="/home-mockups"          element={<HomeDesignMockups />} />
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<AboutUs />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/services/sea-freight" element={<SeaFreight />} />
+          <Route path="/services/air-freight" element={<AirFreight />} />
+          <Route path="/services/warehousing" element={<Warehousing />} />
+          <Route path="/sailing-schedule" element={<SailingSchedule />} />
+          <Route path="/lead-time" element={<LeadTime />} />
+          <Route path="/notices" element={<NoticesBoard />} />
+          <Route path="/contact" element={<ContactUs />} />
+          <Route path="/mockups" element={<LogoMockups />} />
+          <Route path="/home-mockups" element={<HomeDesignMockups />} />
         </Route>
 
         {/* ── Admin sign in (public) ── */}
@@ -56,10 +56,10 @@ function App() {
             </ProtectedRoute>
           }
         >
-          <Route index                element={<AdminDashboard />} />
-          <Route path="notices"       element={<AdminNotices />} />
-          <Route path="schedules"     element={<AdminSchedules />} />
-          <Route path="contact"       element={<AdminContact />} />
+          <Route index element={<AdminDashboard />} />
+          <Route path="notices" element={<AdminNotices />} />
+          <Route path="schedules" element={<AdminSchedules />} />
+          <Route path="contact" element={<AdminContact />} />
           <Route
             path="users"
             element={

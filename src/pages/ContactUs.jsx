@@ -20,7 +20,7 @@ const DIRECTORY = [
     dept: 'Customer Service',
     people: [
       { name: 'Selly', phone: '011-3145 3943', email: 'operation1@visiontotallogistics.com.my', wa: '60113145394' },
-      { name: 'Fia',   phone: '012-3235 199',  email: 'operation2@visiontotallogistics.com.my', wa: '60123235199' },
+      { name: 'Fia', phone: '012-3235 199', email: 'operation2@visiontotallogistics.com.my', wa: '60123235199' },
     ],
   },
   {
@@ -44,19 +44,19 @@ const DIRECTORY = [
   {
     dept: 'Sales Department',
     people: [
-      { name: 'CK Tan',    phone: '017-8782 199', email: 'ck@visioninternational.com.my',       wa: '60178782199' },
-      { name: 'Jolene',    phone: '016-4357 627', email: 'jolenesys@visioninternational.com.my', wa: '60164357627' },
-      { name: 'Billy Yap', phone: '010-8204 943', email: 'sales@visiontotallogistics.com.my',   wa: '60108204943' },
+      { name: 'CK Tan', phone: '017-8782 199', email: 'ck@visioninternational.com.my', wa: '60178782199' },
+      { name: 'Jolene', phone: '016-4357 627', email: 'jolenesys@visioninternational.com.my', wa: '60164357627' },
+      { name: 'Billy Yap', phone: '010-8204 943', email: 'sales@visiontotallogistics.com.my', wa: '60108204943' },
     ],
   },
 ]
 
 export default function ContactUs() {
   const { contact } = useContact()
-  const [form, setForm]           = useState(INIT)
+  const [form, setForm] = useState(INIT)
   const [submitting, setSubmitting] = useState(false)
-  const [success, setSuccess]     = useState(false)
-  const [error, setError]         = useState(false)
+  const [success, setSuccess] = useState(false)
+  const [error, setError] = useState(false)
 
   const handleChange = (e) => {
     setForm(prev => ({ ...prev, [e.target.name]: e.target.value }))
@@ -79,10 +79,10 @@ export default function ContactUs() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          name:    form.name,
+          name: form.name,
           company: form.company,
-          email:   form.email,
-          phone:   form.phone,
+          email: form.email,
+          phone: form.phone,
           service: form.service,
           message: form.message,
         }),
@@ -346,7 +346,7 @@ export default function ContactUs() {
                           {p.phone !== '—' && (
                             <div className="flex items-center gap-2">
                               <PhoneIcon className="w-3.5 h-3.5 text-blue-500 flex-shrink-0" />
-                              <a href={`tel:+6${p.phone.replace(/[-\s]/g,'')}`} className="hover:text-blue-600 transition-colors">
+                              <a href={`tel:+6${p.phone.replace(/[-\s]/g, '')}`} className="hover:text-blue-600 transition-colors">
                                 {p.phone}
                               </a>
                               {p.wa && (

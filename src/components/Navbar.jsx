@@ -93,21 +93,21 @@ export default function Navbar() {
               {servicesOpen && (
                 <div className="absolute top-full left-0 w-52 z-50 pt-2">
                   <div className="bg-white rounded-xl shadow-2xl border border-slate-100 py-2 animate-fade-up">
-                  <Link
-                    to="/services"
-                    className="block px-4 py-2.5 text-sm font-semibold text-slate-500 hover:bg-blue-50 hover:text-blue-700 border-b border-slate-100"
-                  >
-                    All Services →
-                  </Link>
-                  {SERVICES.map((s) => (
                     <Link
-                      key={s.href}
-                      to={s.href}
-                      className="block px-4 py-2.5 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition-colors"
+                      to="/services"
+                      className="block px-4 py-2.5 text-sm font-semibold text-slate-500 hover:bg-blue-50 hover:text-blue-700 border-b border-slate-100"
                     >
-                      {s.name}
+                      All Services →
                     </Link>
-                  ))}
+                    {SERVICES.map((s) => (
+                      <Link
+                        key={s.href}
+                        to={s.href}
+                        className="block px-4 py-2.5 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition-colors"
+                      >
+                        {s.name}
+                      </Link>
+                    ))}
                   </div>
                 </div>
               )}

@@ -4,20 +4,20 @@ import { useContact } from '../hooks/useContent'
 
 const NAV = {
   company: [
-    { name: 'Home',          href: '/' },
-    { name: 'About Us',      href: '/about' },
+    { name: 'Home', href: '/' },
+    { name: 'About Us', href: '/about' },
     { name: 'Notices Board', href: '/notices' },
-    { name: 'Contact Us',    href: '/contact' },
+    { name: 'Contact Us', href: '/contact' },
   ],
   services: [
-    { name: 'Sea Freight',   href: '/services/sea-freight' },
-    { name: 'Air Freight',   href: '/services/air-freight' },
-    { name: 'Warehousing',   href: '/services/warehousing' },
-    { name: 'All Services',  href: '/services' },
+    { name: 'Sea Freight', href: '/services/sea-freight' },
+    { name: 'Air Freight', href: '/services/air-freight' },
+    { name: 'Warehousing', href: '/services/warehousing' },
+    { name: 'All Services', href: '/services' },
   ],
   resources: [
-    { name: 'Sailing Schedule',       href: '/sailing-schedule' },
-    { name: 'Lead Time to East MY',   href: '/lead-time' },
+    { name: 'Sailing Schedule', href: '/sailing-schedule' },
+    { name: 'Lead Time to East MY', href: '/lead-time' },
   ],
 }
 
