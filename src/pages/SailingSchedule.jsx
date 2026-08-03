@@ -1,43 +1,15 @@
 import PageHero from '../components/PageHero'
 import { Link } from 'react-router-dom'
+import { useSchedules } from '../hooks/useContent'
 import {
   DocumentArrowDownIcon,
   ArrowRightIcon,
   InformationCircleIcon,
 } from '@heroicons/react/24/outline'
 
-const SCHEDULES = [
-  {
-    title: 'Dry / Ambient Schedule',
-    desc: 'LCL dry cargo consolidation sailing schedule — week-by-week departure dates from Port Klang to East Malaysia.',
-    file: '/schedules/dry-ambient.pdf',
-    tag: 'LCL',
-    tagColor: 'bg-blue-100 text-blue-700',
-  },
-  {
-    title: 'Frozen & Chill Schedule',
-    desc: 'LCL reefer (frozen & chilled) consolidation sailing schedule for temperature-sensitive cargo.',
-    file: '/schedules/frozen-chill.pdf',
-    tag: 'Reefer',
-    tagColor: 'bg-sky-100 text-sky-700',
-  },
-  {
-    title: 'FCL Dry / Ambient Schedule',
-    desc: 'Full container load (FCL) dry cargo sailing schedule for direct Port Klang to Sabah & Sarawak services.',
-    file: '/schedules/fcl-dry-ambient.pdf',
-    tag: 'FCL',
-    tagColor: 'bg-indigo-100 text-indigo-700',
-  },
-  {
-    title: 'FCL Frozen & Chill Schedule',
-    desc: 'Full container load reefer (frozen & chilled) sailing schedule for direct FCL shipments to East Malaysia.',
-    file: '/schedules/fcl-reefer-chill.pdf',
-    tag: 'FCL Reefer',
-    tagColor: 'bg-teal-100 text-teal-700',
-  },
-]
-
 export default function SailingSchedule() {
+  const { schedules: SCHEDULES } = useSchedules()
+
   return (
     <>
       <PageHero
@@ -70,7 +42,7 @@ export default function SailingSchedule() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
             {SCHEDULES.map((s) => (
               <div
-                key={s.title}
+                key={s.id ?? s.title}
                 className="bg-white border border-slate-100 rounded-2xl p-7 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 group flex flex-col"
               >
                 <div className="flex items-start justify-between mb-4">
@@ -92,20 +64,6 @@ export default function SailingSchedule() {
                 </a>
               </div>
             ))}
-          </div>
-
-          {/* Placeholder note for client */}
-          <div className="mt-12 bg-amber-50 border border-amber-200 rounded-2xl p-6">
-            <h3 className="font-bold text-amber-800 text-sm mb-2">⚠ For the Developer / Admin</h3>
-            <p className="text-amber-700 text-sm">
-              Place your schedule PDF files in the <code className="bg-amber-100 px-1.5 py-0.5 rounded text-xs font-mono">public/schedules/</code> folder with these exact filenames:
-            </p>
-            <ul className="mt-3 space-y-1 text-amber-700 text-sm font-mono">
-              <li>• dry-ambient.pdf</li>
-              <li>• frozen-chill.pdf</li>
-              <li>• fcl-dry-ambient.pdf</li>
-              <li>• fcl-reefer-chill.pdf</li>
-            </ul>
           </div>
         </div>
       </section>

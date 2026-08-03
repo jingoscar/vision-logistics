@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import PageHero from '../components/PageHero'
+import { useContact } from '../hooks/useContent'
 import {
   PhoneIcon,
   EnvelopeIcon,
@@ -51,6 +52,7 @@ const DIRECTORY = [
 ]
 
 export default function ContactUs() {
+  const { contact } = useContact()
   const [form, setForm]           = useState(INIT)
   const [submitting, setSubmitting] = useState(false)
   const [success, setSuccess]     = useState(false)
@@ -273,32 +275,29 @@ export default function ContactUs() {
                 <ul className="space-y-4 text-sm">
                   <li className="flex gap-3">
                     <MapPinIcon className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
-                    <span className="text-slate-600 leading-relaxed">
-                      No. 15, Jalan Permata 9A/KS 09,<br />
-                      Taman Perindustrian Air Hitam,<br />
-                      41200 Klang, Selangor
+                    <span className="text-slate-600 leading-relaxed whitespace-pre-line">
+                      {contact.address}
                     </span>
                   </li>
                   <li className="flex gap-3">
                     <ClockIcon className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
                     <div className="text-slate-600">
                       <p className="font-medium text-slate-800">Office Hours</p>
-                      <p>Mon – Fri: 8:00am – 5:00pm</p>
+                      <p className="whitespace-pre-line">{contact.officeHours}</p>
                       <p className="mt-1 font-medium text-slate-800">Warehouse Hours</p>
-                      <p>Mon – Fri: 8:30am – 5:30pm</p>
-                      <p>Saturday: 8:30am – 1:00pm</p>
+                      <p className="whitespace-pre-line">{contact.warehouseHours}</p>
                     </div>
                   </li>
                   <li className="flex gap-3">
                     <EnvelopeIcon className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
-                    <a href="mailto:operation@visiontotallogistics.com.my" className="text-blue-600 hover:underline break-all text-sm">
-                      operation@visiontotallogistics.com.my
+                    <a href={`mailto:${contact.email}`} className="text-blue-600 hover:underline break-all text-sm">
+                      {contact.email}
                     </a>
                   </li>
                   <li className="flex gap-3">
                     <PhoneIcon className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
-                    <a href="tel:+60113145394" className="text-blue-600 hover:underline text-sm">
-                      011-3145 3943 (Jenny – Operations)
+                    <a href={`tel:${contact.phoneHref}`} className="text-blue-600 hover:underline text-sm">
+                      {contact.phone}{contact.phoneLabel ? ` (${contact.phoneLabel})` : ''}
                     </a>
                   </li>
                 </ul>
@@ -306,7 +305,7 @@ export default function ContactUs() {
 
               {/* WhatsApp CTA */}
               <a
-                href="https://wasap.my/601131453943"
+                href={`https://wasap.my/${contact.whatsappNumber}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-3 bg-green-600 hover:bg-green-500 text-white px-6 py-4 rounded-2xl transition-colors shadow-lg shadow-green-600/30 group"

@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import {
   Bars3Icon,
@@ -9,14 +9,23 @@ import {
 
 const SERVICES = [
   { name: 'Sea Freight', href: '/services/sea-freight' },
-  { name: 'Air Freight',  href: '/services/air-freight' },
-  { name: 'Warehousing',  href: '/services/warehousing' },
+  { name: 'Air Freight', href: '/services/air-freight' },
+  { name: 'Warehousing', href: '/services/warehousing' },
 ]
 
 export default function Navbar() {
-  const [mobileOpen, setMobileOpen]   = useState(false)
+  const [mobileOpen, setMobileOpen] = useState(false)
   const [servicesOpen, setServicesOpen] = useState(false)
-  const [scrolled, setScrolled]       = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const closeTimer = useRef(null)
+
+  const openServices = () => {
+    clearTimeout(closeTimer.current)
+    setServicesOpen(true)
+  }
+  const closeServices = () => {
+    closeTimer.current = setTimeout(() => setServicesOpen(false), 120)
+  }
   const location = useLocation()
 
   useEffect(() => {
@@ -31,15 +40,13 @@ export default function Navbar() {
   }, [location.pathname])
 
   const linkCls = ({ isActive }) =>
-    `text-sm font-medium px-3 py-2 rounded-lg transition-colors duration-200 ${
-      isActive
-        ? 'text-blue-300 bg-white/10'
-        : 'text-white/80 hover:text-white hover:bg-white/10'
+    `text-sm font-medium px-3 py-2 rounded-lg transition-colors duration-200 ${isActive
+      ? 'text-blue-300 bg-white/10'
+      : 'text-white/80 hover:text-white hover:bg-white/10'
     }`
 
   const mobileLinkCls = ({ isActive }) =>
-    `block px-4 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-      isActive ? 'bg-blue-600 text-white' : 'text-white/75 hover:text-white hover:bg-white/10'
+    `block px-4 py-2.5 rounded-lg text-sm font-medium transition-colors ${isActive ? 'bg-blue-600 text-white' : 'text-white/75 hover:text-white hover:bg-white/10'
     }`
 
   return (
@@ -72,11 +79,10 @@ export default function Navbar() {
             {/* Services dropdown */}
             <div
               className="relative"
-              onMouseEnter={() => setServicesOpen(true)}
-              onMouseLeave={() => setServicesOpen(false)}
+              onMouseEnter={openServices}
+              onMouseLeave={closeServices}
             >
               <button
-                onClick={() => setServicesOpen(v => !v)}
                 className="flex items-center gap-1.5 text-sm font-medium px-3 py-2 rounded-lg text-white/80 hover:text-white hover:bg-white/10 transition-colors duration-200"
               >
                 Services
@@ -85,7 +91,8 @@ export default function Navbar() {
                 />
               </button>
               {servicesOpen && (
-                <div className="absolute top-full left-0 mt-2 w-52 bg-white rounded-xl shadow-2xl border border-slate-100 py-2 z-50 animate-fade-up">
+                <div className="absolute top-full left-0 w-52 z-50 pt-2">
+                  <div className="bg-white rounded-xl shadow-2xl border border-slate-100 py-2 animate-fade-up">
                   <Link
                     to="/services"
                     className="block px-4 py-2.5 text-sm font-semibold text-slate-500 hover:bg-blue-50 hover:text-blue-700 border-b border-slate-100"
@@ -101,13 +108,14 @@ export default function Navbar() {
                       {s.name}
                     </Link>
                   ))}
+                  </div>
                 </div>
               )}
             </div>
 
             <NavLink to="/sailing-schedule" className={linkCls}>Sailing Schedule</NavLink>
-            <NavLink to="/lead-time"        className={linkCls}>Lead Time</NavLink>
-            <NavLink to="/notices"          className={linkCls}>Notices</NavLink>
+            <NavLink to="/lead-time" className={linkCls}>Lead Time</NavLink>
+            <NavLink to="/notices" className={linkCls}>Notices</NavLink>
 
             <Link
               to="/contact"
@@ -137,8 +145,8 @@ export default function Navbar() {
               { to: '/', label: 'Home', end: true },
               { to: '/about', label: 'About Us' },
               { to: '/sailing-schedule', label: 'Sailing Schedule' },
-              { to: '/lead-time',        label: 'Lead Time' },
-              { to: '/notices',          label: 'Notices' },
+              { to: '/lead-time', label: 'Lead Time' },
+              { to: '/notices', label: 'Notices' },
             ].map(({ to, label, end }) => (
               <NavLink key={to} to={to} end={end} className={mobileLinkCls}>
                 {label}

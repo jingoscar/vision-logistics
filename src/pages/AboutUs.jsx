@@ -22,6 +22,11 @@ const MILESTONES = [
     desc: 'Expanded into dedicated warehousing and East Malaysia consolidation services. Established trusted partnerships with local agents in Sabah and Sarawak.',
   },
   {
+    year: '2025',
+    title: 'Vision Cold Chain & Vision Integrated Launched',
+    desc: 'Expanded the group with two new ventures — Vision Cold Chain, offering LCL cold chain services to East Malaysia, and Vision Integrated, providing comprehensive transportation solutions across Malaysia.',
+  },
+  {
     year: 'Today',
     title: 'Growing Across Malaysia',
     desc: 'Providing one-stop logistics solutions with expert handling, full customs clearance, and door-to-door delivery across Peninsular and East Malaysia.',
@@ -118,7 +123,7 @@ export default function AboutUs() {
               {MILESTONES.map((m, i) => (
                 <div key={m.year} className="relative pl-16">
                   <div className="absolute left-0 w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold text-xs shadow-lg shadow-blue-600/30">
-                    {i === 2 ? '★' : `'${m.year.slice(2)}`}
+                    {i === MILESTONES.length - 1 ? '★' : `'${m.year.slice(2)}`}
                   </div>
                   <div className="bg-white rounded-2xl p-6 border border-blue-100 shadow-sm hover:shadow-lg transition-shadow">
                     <div className="text-xs font-bold text-blue-600 uppercase tracking-widest mb-1">{m.year}</div>

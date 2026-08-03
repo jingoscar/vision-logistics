@@ -13,6 +13,7 @@ const SERVICES = [
     icon: GlobeAltIcon,
     name: 'Sea Freight',
     href: '/services/sea-freight',
+    image: '/seaFreightService.png',
     desc: 'LCL & FCL services with door-to-door delivery, reefer capability, and China-to-East Malaysia routes.',
     points: [
       'Door to Door Delivery',
@@ -29,6 +30,7 @@ const SERVICES = [
     icon: PaperAirplaneIcon,
     name: 'Air Freight',
     href: '/services/air-freight',
+    image: '/airFreightService.png',
     desc: 'Fast, reliable air freight solutions for urgent and time-critical shipments.',
     points: [
       'Air Freight to East Malaysia',
@@ -42,6 +44,7 @@ const SERVICES = [
     icon: BuildingStorefrontIcon,
     name: 'Warehousing',
     href: '/services/warehousing',
+    image: '/warehousingService.png',
     desc: 'Professional distribution centre services with inventory and supply chain management.',
     points: [
       'Distribution Centre Operations',
@@ -84,16 +87,27 @@ export default function Services() {
                 key={s.name}
                 className="bg-white border border-slate-100 rounded-2xl overflow-hidden hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 group flex flex-col"
               >
-                {/* Card header */}
-                <div className="p-8 pb-0">
-                  <div className="flex items-start justify-between mb-5">
-                    <div className="w-14 h-14 bg-blue-100 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                      <s.icon className="w-7 h-7 text-blue-700" />
+                {/* Card image header */}
+                <div className="relative h-48 overflow-hidden">
+                  <img
+                    src={s.image}
+                    alt=""
+                    aria-hidden="true"
+                    className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-blue-950/55" />
+                  <div className="absolute inset-0 p-6 flex items-start justify-between">
+                    <div className="w-14 h-14 bg-white/15 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                      <s.icon className="w-7 h-7 text-white" />
                     </div>
                     <span className={`${s.badgeColor} text-white text-xs font-bold px-3 py-1 rounded-full`}>
                       {s.badge}
                     </span>
                   </div>
+                </div>
+
+                {/* Card body */}
+                <div className="p-8 pb-0">
                   <h3 className="text-xl font-extrabold mb-2" style={{ color: '#0B2665' }}>{s.name}</h3>
                   <p className="text-slate-500 text-sm mb-5">{s.desc}</p>
                 </div>

@@ -1,0 +1,250 @@
+-- ============================================================================
+--  Vision Total Logistics — Supabase schema
+--  Run this in: Supabase Dashboard → SQL Editor → New query → Run
+--  (Safe to re-run: uses IF NOT EXISTS / ON CONFLICT where possible.)
+-- ============================================================================
+
+-- ----------------------------------------------------------------------------
+-- 1. PROFILES  (one row per admin, linked to auth.users)
+-- ----------------------------------------------------------------------------
+create table if not exists public.profiles (
+  id         uuid primary key references auth.users (id) on delete cascade,
+  email      text,
+  full_name  text default '',
+  role       text not null default 'admin' check (role in ('root', 'admin')),
+  created_at timestamptz not null default now()
+);
+
+-- Helper: current user's role, SECURITY DEFINER so it bypasses RLS on profiles
+-- (prevents infinite recursion inside the profiles policies).
+create or replace function public.current_role()
+returns text
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select role from public.profiles where id = auth.uid();
+$$;
+
+-- Auto-create a profile whenever a new auth user is created (by the Edge
+-- Function or the Supabase dashboard). Role/name come from user metadata.
+create or replace function public.handle_new_user()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  insert into public.profiles (id, email, full_name, role)
+  values (
+    new.id,
+    new.email,
+    coalesce(new.raw_user_meta_data ->> 'full_name', ''),
+    coalesce(new.raw_user_meta_data ->> 'role', 'admin')
+  )
+  on conflict (id) do nothing;
+  return new;
+end;
+$$;
+
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created
+  after insert on auth.users
+  for each row execute function public.handle_new_user();
+
+-- ----------------------------------------------------------------------------
+-- 2. NOTICES
+-- ----------------------------------------------------------------------------
+create table if not exists public.notices (
+  id             uuid primary key default gen_random_uuid(),
+  date           date not null default current_date,
+  category       text not null default '',
+  category_color text not null default 'bg-blue-100 text-blue-700',
+  title          text not null,
+  body           text not null default '',
+  urgent         boolean not null default false,
+  published      boolean not null default true,
+  created_at     timestamptz not null default now(),
+  updated_at     timestamptz not null default now()
+);
+
+-- ----------------------------------------------------------------------------
+-- 3. SCHEDULES
+-- ----------------------------------------------------------------------------
+create table if not exists public.schedules (
+  id          uuid primary key default gen_random_uuid(),
+  title       text not null,
+  description text not null default '',
+  tag         text not null default '',
+  tag_color   text not null default 'bg-blue-100 text-blue-700',
+  file_url    text default '',
+  sort_order  integer not null default 0,
+  created_at  timestamptz not null default now(),
+  updated_at  timestamptz not null default now()
+);
+
+-- ----------------------------------------------------------------------------
+-- 4. CONTACT DETAILS  (single row, id = 1)
+-- ----------------------------------------------------------------------------
+create table if not exists public.contact_details (
+  id              integer primary key default 1 check (id = 1),
+  address         text default '',
+  phone           text default '',
+  phone_label     text default '',
+  phone_href      text default '',
+  email           text default '',
+  whatsapp_number text default '',
+  office_hours    text default '',
+  warehouse_hours text default '',
+  facebook_url    text default '',
+  updated_at      timestamptz not null default now()
+);
+
+-- ============================================================================
+--  ROW LEVEL SECURITY
+-- ============================================================================
+alter table public.profiles        enable row level security;
+alter table public.notices         enable row level security;
+alter table public.schedules       enable row level security;
+alter table public.contact_details enable row level security;
+
+-- ---- profiles ----
+drop policy if exists "profiles self or root read" on public.profiles;
+create policy "profiles self or root read"
+  on public.profiles for select
+  using (id = auth.uid() or public.current_role() = 'root');
+
+drop policy if exists "profiles root update" on public.profiles;
+create policy "profiles root update"
+  on public.profiles for update
+  using (public.current_role() = 'root')
+  with check (public.current_role() = 'root');
+
+-- ---- notices ----
+drop policy if exists "notices read" on public.notices;
+create policy "notices read"
+  on public.notices for select
+  using (published = true or public.current_role() in ('root', 'admin'));
+
+drop policy if exists "notices admin write" on public.notices;
+create policy "notices admin write"
+  on public.notices for all
+  using (public.current_role() in ('root', 'admin'))
+  with check (public.current_role() in ('root', 'admin'));
+
+-- ---- schedules ----
+drop policy if exists "schedules read" on public.schedules;
+create policy "schedules read"
+  on public.schedules for select
+  using (true);
+
+drop policy if exists "schedules admin write" on public.schedules;
+create policy "schedules admin write"
+  on public.schedules for all
+  using (public.current_role() in ('root', 'admin'))
+  with check (public.current_role() in ('root', 'admin'));
+
+-- ---- contact_details ----
+drop policy if exists "contact read" on public.contact_details;
+create policy "contact read"
+  on public.contact_details for select
+  using (true);
+
+drop policy if exists "contact admin write" on public.contact_details;
+create policy "contact admin write"
+  on public.contact_details for all
+  using (public.current_role() in ('root', 'admin'))
+  with check (public.current_role() in ('root', 'admin'));
+
+-- ============================================================================
+--  STORAGE: bucket for schedule PDFs
+-- ============================================================================
+insert into storage.buckets (id, name, public)
+values ('schedules', 'schedules', true)
+on conflict (id) do nothing;
+
+drop policy if exists "schedules storage public read" on storage.objects;
+create policy "schedules storage public read"
+  on storage.objects for select
+  using (bucket_id = 'schedules');
+
+drop policy if exists "schedules storage admin write" on storage.objects;
+create policy "schedules storage admin write"
+  on storage.objects for insert to authenticated
+  with check (bucket_id = 'schedules' and public.current_role() in ('root', 'admin'));
+
+drop policy if exists "schedules storage admin update" on storage.objects;
+create policy "schedules storage admin update"
+  on storage.objects for update to authenticated
+  using (bucket_id = 'schedules' and public.current_role() in ('root', 'admin'));
+
+drop policy if exists "schedules storage admin delete" on storage.objects;
+create policy "schedules storage admin delete"
+  on storage.objects for delete to authenticated
+  using (bucket_id = 'schedules' and public.current_role() in ('root', 'admin'));
+
+-- ============================================================================
+--  SEED DATA  (matches the site's built-in fallback content)
+-- ============================================================================
+insert into public.notices (date, category, category_color, title, body, urgent, published)
+select * from (values
+  ('2025-07-01'::date, 'Operations', 'bg-blue-100 text-blue-700',
+   'Updated Sailing Schedule — Q3 2025',
+   'Our Q3 2025 sailing schedules have been updated. Please download the latest schedules from the Sailing Schedule page. Bookings for July–September are now open. Contact our operations team for space allocation.',
+   false, true),
+  ('2025-06-15'::date, 'Rates', 'bg-indigo-100 text-indigo-700',
+   'Fuel Surcharge Adjustment — Effective 1 July 2025',
+   'Please be advised that a fuel surcharge adjustment will take effect from 1 July 2025. This applies to all sea freight LCL and FCL shipments. Our sales team will reach out to affected customers with revised rates.',
+   false, true),
+  ('2025-04-20'::date, 'Holiday Notice', 'bg-amber-100 text-amber-700',
+   'Hari Raya Aidilfitri — Office Closure',
+   'Our office and warehouse will be closed from 30 March to 5 April 2025 for Hari Raya Aidilfitri. We will resume normal operations on 6 April 2025. Cargo cut-offs may be adjusted — please check with our team in advance.',
+   false, true),
+  ('2025-01-10'::date, 'Alert', 'bg-red-100 text-red-700',
+   'Port Congestion Advisory — Kota Kinabalu',
+   'Due to increased cargo volumes at Kota Kinabalu port, there may be delays of 1–2 additional days for Sabah-bound shipments. We are monitoring the situation closely and will update affected customers directly.',
+   true, true)
+) as v(date, category, category_color, title, body, urgent, published)
+where not exists (select 1 from public.notices);
+
+insert into public.schedules (title, description, tag, tag_color, file_url, sort_order)
+select * from (values
+  ('Dry / Ambient Schedule',
+   'LCL dry cargo consolidation sailing schedule — week-by-week departure dates from Port Klang to East Malaysia.',
+   'LCL', 'bg-blue-100 text-blue-700', '/schedules/dry-ambient.pdf', 0),
+  ('Frozen & Chill Schedule',
+   'LCL reefer (frozen & chilled) consolidation sailing schedule for temperature-sensitive cargo.',
+   'Reefer', 'bg-sky-100 text-sky-700', '/schedules/frozen-chill.pdf', 1),
+  ('FCL Dry / Ambient Schedule',
+   'Full container load (FCL) dry cargo sailing schedule for direct Port Klang to Sabah & Sarawak services.',
+   'FCL', 'bg-indigo-100 text-indigo-700', '/schedules/fcl-dry-ambient.pdf', 2),
+  ('FCL Frozen & Chill Schedule',
+   'Full container load reefer (frozen & chilled) sailing schedule for direct FCL shipments to East Malaysia.',
+   'FCL Reefer', 'bg-teal-100 text-teal-700', '/schedules/fcl-reefer-chill.pdf', 3)
+) as v(title, description, tag, tag_color, file_url, sort_order)
+where not exists (select 1 from public.schedules);
+
+insert into public.contact_details (id, address, phone, phone_label, phone_href, email, whatsapp_number, office_hours, warehouse_hours, facebook_url)
+values (
+  1,
+  E'No. 15, Jalan Permata 9A/KS 09,\nTaman Perindustrian Air Hitam,\n41200 Klang, Selangor',
+  '011-3145 3943',
+  'Jenny – Operations',
+  '+60113145394',
+  'operation@visiontotallogistics.com.my',
+  '601131453943',
+  'Mon – Fri: 8:00am – 5:00pm',
+  E'Mon – Fri: 8:30am – 5:30pm\nSaturday: 8:30am – 1:00pm',
+  'https://www.facebook.com/profile.php?id=100077742033355'
+)
+on conflict (id) do nothing;
+
+-- ============================================================================
+--  BOOTSTRAP THE ROOT USER
+--  1. Create your first user in: Dashboard → Authentication → Users → Add user
+--     (set a password, and confirm the email).
+--  2. Then run the line below with that user's email to make them root:
+--
+--     update public.profiles set role = 'root' where email = 'you@example.com';
+-- ============================================================================

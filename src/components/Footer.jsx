@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { EnvelopeIcon, PhoneIcon, MapPinIcon } from '@heroicons/react/24/outline'
+import { useContact } from '../hooks/useContent'
 
 const NAV = {
   company: [
@@ -21,6 +22,8 @@ const NAV = {
 }
 
 export default function Footer() {
+  const { contact } = useContact()
+
   return (
     <footer style={{ backgroundColor: '#061230' }}>
       {/* ── CTA strip ── */}
@@ -64,7 +67,7 @@ export default function Footer() {
             {/* Social icons */}
             <div className="flex gap-3">
               <a
-                href="https://www.facebook.com/profile.php?id=100077742033355"
+                href={contact.facebookUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
@@ -75,7 +78,7 @@ export default function Footer() {
                 </svg>
               </a>
               <a
-                href="https://wasap.my/601131453943"
+                href={`https://wasap.my/${contact.whatsappNumber}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="WhatsApp"
@@ -132,25 +135,23 @@ export default function Footer() {
             <ul className="space-y-4">
               <li className="flex gap-3">
                 <MapPinIcon className="w-4 h-4 text-blue-400 flex-shrink-0 mt-0.5" />
-                <span className="text-slate-400 text-sm leading-relaxed">
-                  No.15, Jalan Permata 9A/KS 09,<br />
-                  Taman Perindustrian Air Hitam,<br />
-                  41200 Klang, Selangor
+                <span className="text-slate-400 text-sm leading-relaxed whitespace-pre-line">
+                  {contact.address}
                 </span>
               </li>
               <li className="flex gap-3">
                 <PhoneIcon className="w-4 h-4 text-blue-400 flex-shrink-0 mt-0.5" />
-                <a href="tel:+60113145394" className="text-slate-400 hover:text-white text-sm transition-colors">
-                  011-3145 3943 (Jenny)
+                <a href={`tel:${contact.phoneHref}`} className="text-slate-400 hover:text-white text-sm transition-colors">
+                  {contact.phone}{contact.phoneLabel ? ` (${contact.phoneLabel})` : ''}
                 </a>
               </li>
               <li className="flex gap-3">
                 <EnvelopeIcon className="w-4 h-4 text-blue-400 flex-shrink-0 mt-0.5" />
                 <a
-                  href="mailto:operation@visiontotallogistics.com.my"
+                  href={`mailto:${contact.email}`}
                   className="text-slate-400 hover:text-white text-sm transition-colors break-all"
                 >
-                  operation@visiontotallogistics.com.my
+                  {contact.email}
                 </a>
               </li>
             </ul>

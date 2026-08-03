@@ -1,0 +1,108 @@
+/*
+ * Built-in fallback content.
+ *
+ * These values are used to render the public site when Supabase is not yet
+ * configured, or before the database tables have been seeded. They also match
+ * the seed data inserted by `supabase/schema.sql`, so the site looks identical
+ * whether the content comes from the database or from here.
+ *
+ * Field names here are camelCase (used by the React components). The data
+ * hooks map Supabase snake_case columns onto these same shapes.
+ */
+
+export const DEFAULT_NOTICES = [
+  {
+    id: 'seed-1',
+    date: '2025-07-01',
+    category: 'Operations',
+    categoryColor: 'bg-blue-100 text-blue-700',
+    title: 'Updated Sailing Schedule — Q3 2025',
+    body: 'Our Q3 2025 sailing schedules have been updated. Please download the latest schedules from the Sailing Schedule page. Bookings for July–September are now open. Contact our operations team for space allocation.',
+    urgent: false,
+  },
+  {
+    id: 'seed-2',
+    date: '2025-06-15',
+    category: 'Rates',
+    categoryColor: 'bg-indigo-100 text-indigo-700',
+    title: 'Fuel Surcharge Adjustment — Effective 1 July 2025',
+    body: 'Please be advised that a fuel surcharge adjustment will take effect from 1 July 2025. This applies to all sea freight LCL and FCL shipments. Our sales team will reach out to affected customers with revised rates.',
+    urgent: false,
+  },
+  {
+    id: 'seed-3',
+    date: '2025-04-20',
+    category: 'Holiday Notice',
+    categoryColor: 'bg-amber-100 text-amber-700',
+    title: 'Hari Raya Aidilfitri — Office Closure',
+    body: 'Our office and warehouse will be closed from 30 March to 5 April 2025 for Hari Raya Aidilfitri. We will resume normal operations on 6 April 2025. Cargo cut-offs may be adjusted — please check with our team in advance.',
+    urgent: false,
+  },
+  {
+    id: 'seed-4',
+    date: '2025-01-10',
+    category: 'Alert',
+    categoryColor: 'bg-red-100 text-red-700',
+    title: 'Port Congestion Advisory — Kota Kinabalu',
+    body: 'Due to increased cargo volumes at Kota Kinabalu port, there may be delays of 1–2 additional days for Sabah-bound shipments. We are monitoring the situation closely and will update affected customers directly.',
+    urgent: true,
+  },
+]
+
+export const DEFAULT_SCHEDULES = [
+  {
+    id: 'seed-1',
+    title: 'Dry / Ambient Schedule',
+    desc: 'LCL dry cargo consolidation sailing schedule — week-by-week departure dates from Port Klang to East Malaysia.',
+    file: '/schedules/dry-ambient.pdf',
+    tag: 'LCL',
+    tagColor: 'bg-blue-100 text-blue-700',
+  },
+  {
+    id: 'seed-2',
+    title: 'Frozen & Chill Schedule',
+    desc: 'LCL reefer (frozen & chilled) consolidation sailing schedule for temperature-sensitive cargo.',
+    file: '/schedules/frozen-chill.pdf',
+    tag: 'Reefer',
+    tagColor: 'bg-sky-100 text-sky-700',
+  },
+  {
+    id: 'seed-3',
+    title: 'FCL Dry / Ambient Schedule',
+    desc: 'Full container load (FCL) dry cargo sailing schedule for direct Port Klang to Sabah & Sarawak services.',
+    file: '/schedules/fcl-dry-ambient.pdf',
+    tag: 'FCL',
+    tagColor: 'bg-indigo-100 text-indigo-700',
+  },
+  {
+    id: 'seed-4',
+    title: 'FCL Frozen & Chill Schedule',
+    desc: 'Full container load reefer (frozen & chilled) sailing schedule for direct FCL shipments to East Malaysia.',
+    file: '/schedules/fcl-reefer-chill.pdf',
+    tag: 'FCL Reefer',
+    tagColor: 'bg-teal-100 text-teal-700',
+  },
+]
+
+export const DEFAULT_CONTACT = {
+  address: 'No. 15, Jalan Permata 9A/KS 09,\nTaman Perindustrian Air Hitam,\n41200 Klang, Selangor',
+  phone: '011-3145 3943',
+  phoneLabel: 'Jenny – Operations',
+  phoneHref: '+60113145394',
+  email: 'operation@visiontotallogistics.com.my',
+  whatsappNumber: '601131453943',
+  officeHours: 'Mon – Fri: 8:00am – 5:00pm',
+  warehouseHours: 'Mon – Fri: 8:30am – 5:30pm\nSaturday: 8:30am – 1:00pm',
+  facebookUrl: 'https://www.facebook.com/profile.php?id=100077742033355',
+}
+
+// Colour presets shared by the admin editors (Tailwind badge classes).
+export const BADGE_COLORS = [
+  { label: 'Blue', value: 'bg-blue-100 text-blue-700' },
+  { label: 'Indigo', value: 'bg-indigo-100 text-indigo-700' },
+  { label: 'Sky', value: 'bg-sky-100 text-sky-700' },
+  { label: 'Teal', value: 'bg-teal-100 text-teal-700' },
+  { label: 'Amber', value: 'bg-amber-100 text-amber-700' },
+  { label: 'Red', value: 'bg-red-100 text-red-700' },
+  { label: 'Green', value: 'bg-green-100 text-green-700' },
+]

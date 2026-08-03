@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import {
   GlobeAltIcon,
-  TruckIcon,
   BuildingStorefrontIcon,
   PaperAirplaneIcon,
   ShieldCheckIcon,
@@ -12,20 +11,63 @@ import {
   PhoneIcon,
 } from '@heroicons/react/24/outline'
 
-const BG_PATTERN = `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`
+/* ── Indigo Cascade logo (matches /mockups Design D) ── */
+function AtomIcon({ height = '5.25rem', color = '#7ABDE0' }) {
+  return (
+    <svg
+      viewBox="0 0 56 56"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      style={{ display: 'block', height, width: height, flexShrink: 0 }}
+    >
+      <ellipse cx="28" cy="28" rx="22" ry="13" fill="none" stroke={color} strokeWidth="3" />
+      <ellipse cx="28" cy="28" rx="22" ry="13" fill="none" stroke={color} strokeWidth="3"
+        transform="rotate(60 28 28)" />
+      <ellipse cx="28" cy="28" rx="22" ry="13" fill="none" stroke={color} strokeWidth="3"
+        transform="rotate(-60 28 28)" />
+      <circle cx="28" cy="28" r="8" fill={color} />
+      <circle cx="28" cy="28" r="5" fill="rgba(0,0,0,0.55)" />
+      <circle cx="28" cy="28" r="3" fill={color} opacity="0.9" />
+    </svg>
+  )
+}
+
+function HeroLogo() {
+  const fontSize = '5rem'
+  const atomH = `${parseFloat(fontSize) * 1.05}rem`
+  return (
+    <div style={{
+      display: 'inline-flex',
+      alignItems: 'center',
+      gap: '0px',
+      fontFamily: '"Impact", "Anton", "Franklin Gothic Heavy", "Arial Black", sans-serif',
+      fontSize,
+      fontWeight: 400,
+      color: '#FFFFFF',
+      letterSpacing: '0.03em',
+      lineHeight: 1,
+      userSelect: 'none',
+      textTransform: 'uppercase',
+    }}>
+      <span>VISI</span>
+      <AtomIcon height={atomH} color="#7ABDE0" />
+      <span>N</span>
+    </div>
+  )
+}
 
 const STATS = [
-  { value: '2017',      label: 'Established',   sub: 'Klang, Selangor' },
-  { value: '3+',        label: 'Core Services',  sub: 'Sea · Air · Warehouse' },
-  { value: 'East MY',   label: 'Specialists',    sub: 'Sabah & Sarawak' },
-  { value: '6 Days',    label: 'Operational',    sub: 'Mon – Sat' },
+  { value: '2017', label: 'Established', sub: 'Klang, Selangor' },
+  { value: '3+', label: 'Core Services', sub: 'Sea · Air · Warehouse' },
+  { value: 'East MY', label: 'Specialists', sub: 'Sabah & Sarawak' },
+  { value: '6 Days', label: 'Operational', sub: 'Mon – Sat' },
 ]
 
 const FEATURES = [
-  { icon: ShieldCheckIcon, title: 'Reliable & Insured',           desc: 'Fully insured logistics operations with comprehensive cargo coverage for total peace of mind.' },
-  { icon: ClockIcon,        title: 'Fast Turnaround',              desc: 'Express handling with direct connections to East Malaysia for swift, on-time deliveries.' },
-  { icon: MapPinIcon,       title: 'East Malaysia Specialists',    desc: 'Deep expertise in Sabah & Sarawak routes, backed by trusted local agent partnerships.' },
-  { icon: UserGroupIcon,    title: 'Dedicated Support Team',       desc: 'Our certified experts manage all documentation, customs clearance, and coordination on your behalf.' },
+  { icon: ShieldCheckIcon, title: 'Reliable & Insured', desc: 'Fully insured logistics operations with comprehensive cargo coverage for total peace of mind.' },
+  { icon: ClockIcon, title: 'Fast Turnaround', desc: 'Express handling with direct connections to East Malaysia for swift, on-time deliveries.' },
+  { icon: MapPinIcon, title: 'East Malaysia Specialists', desc: 'Deep expertise in Sabah & Sarawak routes, backed by trusted local agent partnerships.' },
+  { icon: UserGroupIcon, title: 'Dedicated Support Team', desc: 'Our certified experts manage all documentation, customs clearance, and coordination on your behalf.' },
 ]
 
 const SERVICES = [
@@ -34,29 +76,22 @@ const SERVICES = [
     name: 'Sea Freight',
     desc: 'LCL & FCL services including door-to-door delivery, reefer cargo, and China-to-East Malaysia routes.',
     href: '/services/sea-freight',
-    iconBg: 'bg-blue-100',
+    image: '/seaFreightService.png',
   },
   {
     icon: PaperAirplaneIcon,
     name: 'Air Freight',
     desc: 'Fast, reliable air freight for time-sensitive shipments across West and East Malaysia.',
     href: '/services/air-freight',
-    iconBg: 'bg-sky-100',
+    image: '/airFreightService.png',
   },
   {
     icon: BuildingStorefrontIcon,
     name: 'Warehousing',
     desc: 'Professional distribution centre with full inventory management and supply chain solutions.',
     href: '/services/warehousing',
-    iconBg: 'bg-indigo-100',
+    image: '/warehousingService.png',
   },
-]
-
-const FLOAT_ICONS = [
-  { Icon: PaperAirplaneIcon, pos: 'top-0 left-1/2 -translate-x-1/2 -translate-y-1/2' },
-  { Icon: TruckIcon,         pos: 'right-0 top-1/2 translate-x-1/2 -translate-y-1/2' },
-  { Icon: BuildingStorefrontIcon, pos: 'bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2' },
-  { Icon: ShieldCheckIcon,   pos: 'left-0 top-1/2 -translate-x-1/2 -translate-y-1/2' },
 ]
 
 export default function Home() {
@@ -64,75 +99,55 @@ export default function Home() {
     <>
       {/* ─────────────────────────── HERO ─────────────────────────── */}
       <section
-        className="relative min-h-screen flex items-center overflow-hidden pt-16"
-        style={{ background: 'linear-gradient(135deg, #0B2665 0%, #0e2d75 50%, #061230 100%)' }}
+        className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16"
+        style={{ background: '#061230' }}
       >
-        {/* pattern overlay */}
-        <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: BG_PATTERN }} />
-        {/* glow blobs */}
-        <div className="absolute top-1/4 right-1/4 w-96 h-96 rounded-full blur-3xl opacity-10" style={{ background: '#2563EB' }} />
-        <div className="absolute bottom-1/3 left-1/4 w-64 h-64 rounded-full blur-3xl opacity-5"  style={{ background: '#60A5FA' }} />
+        {/* Video background */}
+        <video
+          src="/heroBackground.mp4"
+          aria-hidden="true"
+          className="absolute inset-0 w-full h-full object-cover pointer-events-none"
+          autoPlay
+          loop
+          muted
+          playsInline
+        />
+        {/* dark overlay */}
+        <div className="absolute inset-0" style={{ background: 'rgba(6,18,48,0.60)' }} />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-
-            {/* Left — text */}
-            <div className="animate-fade-up">
-              <span className="inline-flex items-center bg-blue-600/20 text-blue-300 text-xs font-semibold uppercase tracking-widest px-4 py-1.5 rounded-full border border-blue-500/30 mb-6">
-                Est. 2017 · Klang, Selangor, Malaysia
-              </span>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.1] tracking-tight">
-                Your Total<br />
-                <span style={{ color: '#60A5FA' }}>Logistics</span><br />
-                Solution Provider
-              </h1>
-              <p className="mt-6 text-blue-100/70 text-base sm:text-lg max-w-lg leading-relaxed">
-                Connecting West Malaysia to East Malaysia with reliable sea freight, air freight, and warehousing solutions. Fully insured. Expert handling. One-stop service.
-              </p>
-              <div className="flex flex-wrap gap-4 mt-10">
-                <Link
-                  to="/services"
-                  className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold px-7 py-3.5 rounded-full transition-all duration-200 shadow-xl shadow-blue-900/50 hover:-translate-y-0.5"
-                >
-                  Explore Services
-                  <ArrowRightIcon className="w-4 h-4" />
-                </Link>
-                <Link
-                  to="/contact"
-                  className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-7 py-3.5 rounded-full border border-white/20 transition-all duration-200 hover:-translate-y-0.5"
-                >
-                  <PhoneIcon className="w-4 h-4" />
-                  Get a Quote
-                </Link>
+        <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-24 text-center animate-fade-up">
+          <span className="inline-flex items-center bg-blue-600/20 text-blue-300 text-xs font-semibold uppercase tracking-widest px-4 py-1.5 rounded-full border border-blue-500/30 mb-6">
+            Est. 2017 · Klang, Selangor, Malaysia
+          </span>
+          {/* Indigo Cascade logo badge */}
+          <div className="flex justify-center mt-4 mb-2">
+            <div
+              className="rounded-2xl overflow-hidden"
+              style={{ background: 'linear-gradient(135deg, #1e1b4b 0% 25%, #312e81 25% 50%, #3730a3 50% 75%, #4338ca 75% 100%)' }}
+            >
+              <div style={{ padding: '2rem 3rem' }}>
+                <HeroLogo />
               </div>
             </div>
-
-            {/* Right — decorative orbital */}
-            <div className="hidden lg:flex items-center justify-center animate-fade-up-d2">
-              <div className="relative w-80 h-80">
-                <div
-                  className="absolute inset-0 rounded-full border border-blue-400/20"
-                  style={{ animation: 'spin 30s linear infinite' }}
-                />
-                <div className="absolute inset-6 rounded-full border border-blue-400/25" />
-                <div
-                  className="absolute inset-12 rounded-full flex items-center justify-center"
-                  style={{ background: 'rgba(37,99,235,0.1)' }}
-                >
-                  <GlobeAltIcon className="w-20 h-20" style={{ color: 'rgba(147,197,253,0.55)' }} />
-                </div>
-                {FLOAT_ICONS.map(({ Icon, pos }, i) => (
-                  <div
-                    key={i}
-                    className={`absolute ${pos} w-14 h-14 rounded-full flex items-center justify-center border border-blue-400/30`}
-                    style={{ background: 'rgba(37,99,235,0.2)', backdropFilter: 'blur(4px)' }}
-                  >
-                    <Icon className="w-6 h-6 text-blue-300" />
-                  </div>
-                ))}
-              </div>
-            </div>
-
+          </div>
+          <p className="mt-6 text-blue-100/75 text-base sm:text-lg max-w-xl mx-auto leading-relaxed">
+            Connecting West Malaysia to East Malaysia with reliable sea freight, air freight, and warehousing solutions. Fully insured. Expert handling. One-stop service.
+          </p>
+          <div className="flex flex-wrap justify-center gap-4 mt-10">
+            <Link
+              to="/services"
+              className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold px-7 py-3.5 rounded-full transition-all duration-200 shadow-xl shadow-blue-900/50 hover:-translate-y-0.5"
+            >
+              Explore Services
+              <ArrowRightIcon className="w-4 h-4" />
+            </Link>
+            <Link
+              to="/contact"
+              className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-7 py-3.5 rounded-full border border-white/20 transition-all duration-200 hover:-translate-y-0.5"
+            >
+              <PhoneIcon className="w-4 h-4" />
+              Get a Quote
+            </Link>
           </div>
         </div>
 
@@ -160,14 +175,26 @@ export default function Home() {
       </section>
 
       {/* ─────────────────────── FEATURES ─────────────────────── */}
-      <section className="bg-blue-50 py-20 md:py-28">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative py-20 md:py-28 overflow-hidden">
+        {/* Background image */}
+        <div className="absolute inset-0">
+          <img
+            src="/eastMalaysiaShipping.png"
+            alt=""
+            aria-hidden="true"
+            className="w-full h-full object-cover"
+            style={{ objectPosition: 'center 30%' }}
+          />
+          <div className="absolute inset-0 bg-blue-950/75" />
+        </div>
+
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
-            <span className="text-blue-600 font-semibold text-sm uppercase tracking-widest">Why Choose Us</span>
-            <h2 className="mt-3 text-3xl md:text-4xl font-extrabold leading-tight" style={{ color: '#0B2665' }}>
+            <span className="text-blue-300 font-semibold text-sm uppercase tracking-widest">Why Choose Us</span>
+            <h2 className="mt-3 text-3xl md:text-4xl font-extrabold leading-tight text-white">
               What You Can Expect<br className="hidden sm:block" /> From Us
             </h2>
-            <p className="mt-4 text-slate-500 max-w-xl mx-auto text-sm md:text-base">
+            <p className="mt-4 text-blue-100/70 max-w-xl mx-auto text-sm md:text-base">
               We understand the complexities of modern logistics. Here is what sets us apart from the rest.
             </p>
           </div>
@@ -175,13 +202,13 @@ export default function Home() {
             {FEATURES.map((f) => (
               <div
                 key={f.title}
-                className="bg-white rounded-2xl p-7 shadow-sm border border-blue-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group"
+                className="bg-white/10 backdrop-blur-sm rounded-2xl p-7 border border-white/20 hover:bg-white/20 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group"
               >
-                <div className="w-12 h-12 bg-blue-100 group-hover:bg-blue-600 rounded-xl flex items-center justify-center mb-5 transition-colors duration-300">
-                  <f.icon className="w-6 h-6 text-blue-600 group-hover:text-white transition-colors duration-300" />
+                <div className="w-12 h-12 bg-blue-500/30 group-hover:bg-blue-600 rounded-xl flex items-center justify-center mb-5 transition-colors duration-300">
+                  <f.icon className="w-6 h-6 text-blue-200 group-hover:text-white transition-colors duration-300" />
                 </div>
-                <h3 className="font-bold text-base mb-2" style={{ color: '#0B2665' }}>{f.title}</h3>
-                <p className="text-slate-500 text-sm leading-relaxed">{f.desc}</p>
+                <h3 className="font-bold text-base mb-2 text-white">{f.title}</h3>
+                <p className="text-blue-100/70 text-sm leading-relaxed">{f.desc}</p>
               </div>
             ))}
           </div>
@@ -211,16 +238,28 @@ export default function Home() {
               <Link
                 key={s.name}
                 to={s.href}
-                className="group block bg-white border border-slate-100 rounded-2xl p-8 hover:shadow-2xl hover:-translate-y-2 hover:border-blue-200 transition-all duration-300"
+                className="group relative block rounded-2xl overflow-hidden hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 min-h-[320px]"
               >
-                <div className={`w-14 h-14 ${s.iconBg} rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
-                  <s.icon className="w-7 h-7 text-blue-700" />
+                {/* Background image */}
+                <img
+                  src={s.image}
+                  alt=""
+                  aria-hidden="true"
+                  className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                />
+                {/* Overlay */}
+                <div className="absolute inset-0 bg-blue-950/60" />
+                {/* Content */}
+                <div className="relative z-10 p-8 flex flex-col h-full">
+                  <div className="w-14 h-14 bg-white/15 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                    <s.icon className="w-7 h-7 text-white" />
+                  </div>
+                  <h3 className="text-xl font-bold mb-3 text-white">{s.name}</h3>
+                  <p className="text-blue-100/80 text-sm leading-relaxed mb-5">{s.desc}</p>
+                  <span className="inline-flex items-center gap-1.5 text-blue-200 text-sm font-semibold group-hover:gap-3 transition-all duration-200 mt-auto">
+                    Learn More <ArrowRightIcon className="w-4 h-4" />
+                  </span>
                 </div>
-                <h3 className="text-xl font-bold mb-3" style={{ color: '#0B2665' }}>{s.name}</h3>
-                <p className="text-slate-500 text-sm leading-relaxed mb-5">{s.desc}</p>
-                <span className="inline-flex items-center gap-1.5 text-blue-600 text-sm font-semibold group-hover:gap-3 transition-all duration-200">
-                  Learn More <ArrowRightIcon className="w-4 h-4" />
-                </span>
               </Link>
             ))}
           </div>

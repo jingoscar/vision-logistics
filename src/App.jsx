@@ -1,7 +1,6 @@
 import { Routes, Route } from 'react-router-dom'
-import Navbar from './components/Navbar'
-import Footer from './components/Footer'
 import ScrollToTop from './components/ScrollToTop'
+import PublicLayout from './components/PublicLayout'
 import Home from './pages/Home'
 import AboutUs from './pages/AboutUs'
 import Services from './pages/Services'
@@ -12,14 +11,25 @@ import SailingSchedule from './pages/SailingSchedule'
 import LeadTime from './pages/LeadTime'
 import NoticesBoard from './pages/NoticesBoard'
 import ContactUs from './pages/ContactUs'
+import LogoMockups from './pages/LogoMockups'
+import HomeDesignMockups from './pages/HomeDesignMockups'
+
+import ProtectedRoute from './components/admin/ProtectedRoute'
+import AdminLayout from './components/admin/AdminLayout'
+import AdminLogin from './pages/admin/AdminLogin'
+import AdminDashboard from './pages/admin/AdminDashboard'
+import AdminNotices from './pages/admin/AdminNotices'
+import AdminSchedules from './pages/admin/AdminSchedules'
+import AdminContact from './pages/admin/AdminContact'
+import AdminUsers from './pages/admin/AdminUsers'
 
 function App() {
   return (
-    <div className="flex flex-col min-h-screen">
+    <>
       <ScrollToTop />
-      <Navbar />
-      <main className="flex-1">
-        <Routes>
+      <Routes>
+        {/* ── Public site ── */}
+        <Route element={<PublicLayout />}>
           <Route path="/"                      element={<Home />} />
           <Route path="/about"                 element={<AboutUs />} />
           <Route path="/services"              element={<Services />} />
@@ -30,10 +40,37 @@ function App() {
           <Route path="/lead-time"             element={<LeadTime />} />
           <Route path="/notices"               element={<NoticesBoard />} />
           <Route path="/contact"               element={<ContactUs />} />
-        </Routes>
-      </main>
-      <Footer />
-    </div>
+          <Route path="/mockups"               element={<LogoMockups />} />
+          <Route path="/home-mockups"          element={<HomeDesignMockups />} />
+        </Route>
+
+        {/* ── Admin sign in (public) ── */}
+        <Route path="/admin/login" element={<AdminLogin />} />
+
+        {/* ── Admin area (auth required) ── */}
+        <Route
+          path="/admin"
+          element={
+            <ProtectedRoute>
+              <AdminLayout />
+            </ProtectedRoute>
+          }
+        >
+          <Route index                element={<AdminDashboard />} />
+          <Route path="notices"       element={<AdminNotices />} />
+          <Route path="schedules"     element={<AdminSchedules />} />
+          <Route path="contact"       element={<AdminContact />} />
+          <Route
+            path="users"
+            element={
+              <ProtectedRoute requireRoot>
+                <AdminUsers />
+              </ProtectedRoute>
+            }
+          />
+        </Route>
+      </Routes>
+    </>
   )
 }
 
