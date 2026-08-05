@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import PageHero from '../components/PageHero'
-import { useContact } from '../hooks/useContent'
+import { useContact, useContactDirectory } from '../hooks/useContent'
 import {
   PhoneIcon,
   EnvelopeIcon,
@@ -15,44 +15,9 @@ const FORMSPREE_URL = 'https://formspree.io/f/YOUR_FORMSPREE_ID'
 
 const INIT = { name: '', company: '', email: '', phone: '', service: '', message: '', _gotcha: '' }
 
-const DIRECTORY = [
-  {
-    dept: 'Customer Service',
-    people: [
-      { name: 'Selly', phone: '011-3145 3943', email: 'operation1@visiontotallogistics.com.my', wa: '60113145394' },
-      { name: 'Fia', phone: '012-3235 199', email: 'operation2@visiontotallogistics.com.my', wa: '60123235199' },
-    ],
-  },
-  {
-    dept: 'Shipment Status — Sarawak',
-    people: [
-      { name: 'Hidayah', phone: '010-2553 493', email: 'operation3@visiontotallogistics.com.my', wa: '60102553493' },
-    ],
-  },
-  {
-    dept: 'Shipment Status — Sabah',
-    people: [
-      { name: 'Imma', phone: '—', email: 'operation2@visiontotallogistics.com.my', wa: null },
-    ],
-  },
-  {
-    dept: 'Operations & Warehousing',
-    people: [
-      { name: 'Jenny', phone: '011-3145 3943', email: 'operation@visiontotallogistics.com.my', wa: '60113145394' },
-    ],
-  },
-  {
-    dept: 'Sales Department',
-    people: [
-      { name: 'CK Tan', phone: '017-8782 199', email: 'ck@visioninternational.com.my', wa: '60178782199' },
-      { name: 'Jolene', phone: '016-4357 627', email: 'jolenesys@visioninternational.com.my', wa: '60164357627' },
-      { name: 'Billy Yap', phone: '010-8204 943', email: 'sales@visiontotallogistics.com.my', wa: '60108204943' },
-    ],
-  },
-]
-
 export default function ContactUs() {
   const { contact } = useContact()
+  const { directory } = useContactDirectory()
   const [form, setForm] = useState(INIT)
   const [submitting, setSubmitting] = useState(false)
   const [success, setSuccess] = useState(false)
@@ -333,17 +298,17 @@ export default function ContactUs() {
               </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-              {DIRECTORY.map((dept) => (
-                <div key={dept.dept} className="bg-blue-50 rounded-2xl border border-blue-100 overflow-hidden">
+              {directory.map((dept) => (
+                <div key={dept.id || dept.dept} className="bg-blue-50 rounded-2xl border border-blue-100 overflow-hidden">
                   <div className="px-5 py-3 border-b border-blue-200" style={{ backgroundColor: '#0B2665' }}>
                     <h3 className="text-white text-xs font-semibold uppercase tracking-widest">{dept.dept}</h3>
                   </div>
                   <div className="divide-y divide-blue-100">
                     {dept.people.map((p) => (
-                      <div key={p.name} className="px-5 py-4">
+                      <div key={p.id || p.name} className="px-5 py-4">
                         <p className="font-bold text-sm mb-2" style={{ color: '#0B2665' }}>{p.name}</p>
                         <div className="space-y-1.5 text-xs text-slate-600">
-                          {p.phone !== '—' && (
+                          {p.phone && p.phone !== '—' && (
                             <div className="flex items-center gap-2">
                               <PhoneIcon className="w-3.5 h-3.5 text-blue-500 flex-shrink-0" />
                               <a href={`tel:+6${p.phone.replace(/[-\s]/g, '')}`} className="hover:text-blue-600 transition-colors">
@@ -361,12 +326,14 @@ export default function ContactUs() {
                               )}
                             </div>
                           )}
-                          <div className="flex items-center gap-2">
-                            <EnvelopeIcon className="w-3.5 h-3.5 text-blue-500 flex-shrink-0" />
-                            <a href={`mailto:${p.email}`} className="hover:text-blue-600 transition-colors break-all">
-                              {p.email}
-                            </a>
-                          </div>
+                          {p.email && (
+                            <div className="flex items-center gap-2">
+                              <EnvelopeIcon className="w-3.5 h-3.5 text-blue-500 flex-shrink-0" />
+                              <a href={`mailto:${p.email}`} className="hover:text-blue-600 transition-colors break-all">
+                                {p.email}
+                              </a>
+                            </div>
+                          )}
                         </div>
                       </div>
                     ))}

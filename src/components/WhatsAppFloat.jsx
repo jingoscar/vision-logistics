@@ -1,45 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
-
-const CONTACTS = [
-  {
-    dept: 'Customer Service',
-    greeting: "Hi! I need assistance with my shipment.",
-    staff: [
-      { name: 'Selly', wa: '60113145394' },
-      { name: 'Fia',   wa: '60123235199' },
-    ],
-  },
-  {
-    dept: 'Shipment Status — Sarawak',
-    greeting: "Hi! I have an enquiry about my Sarawak shipment status.",
-    staff: [
-      { name: 'Hidayah', wa: '60102553493' },
-    ],
-  },
-  {
-    dept: 'Shipment Status — Sabah',
-    greeting: "Hi! I have an enquiry about my Sabah shipment status.",
-    staff: [
-      { name: 'Imma', wa: null, email: 'operation2@visiontotallogistics.com.my' },
-    ],
-  },
-  {
-    dept: 'Operations & Warehousing',
-    greeting: "Hi! I have an operations or warehousing enquiry.",
-    staff: [
-      { name: 'Jenny', wa: '60113145394' },
-    ],
-  },
-  {
-    dept: 'Sales Department',
-    greeting: "Hi! I'm interested in your logistics services.",
-    staff: [
-      { name: 'CK Tan',    wa: '60178782199' },
-      { name: 'Jolene',    wa: '60164357627' },
-      { name: 'Billy Yap', wa: '60108204943' },
-    ],
-  },
-]
+import { useContactDirectory } from '../hooks/useContent'
 
 function WhatsAppIcon({ size = 28, fill = '#fff' }) {
   return (
@@ -60,6 +20,7 @@ function WhatsAppIcon({ size = 28, fill = '#fff' }) {
 export default function WhatsAppFloat() {
   const [open, setOpen] = useState(false)
   const ref = useRef(null)
+  const { directory } = useContactDirectory()
 
   useEffect(() => {
     if (!open) return
@@ -103,20 +64,20 @@ export default function WhatsAppFloat() {
 
           {/* Department list */}
           <div className="px-3 pb-3 pt-2 space-y-3 max-h-80 overflow-y-auto">
-            {CONTACTS.map(({ dept, greeting, staff }) => (
-              <div key={dept}>
+            {directory.map(({ id, dept, greeting, people }) => (
+              <div key={id || dept}>
                 <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-1.5 px-1">
                   {dept}
                 </p>
                 <div className="flex flex-wrap gap-1.5">
-                  {staff.map(({ name, wa, email }) => {
+                  {people.map(({ id: pid, name, wa, email }) => {
                     const isEmail = !wa && email
                     const href = isEmail
                       ? `mailto:${email}?subject=${encodeURIComponent(dept + ' Enquiry')}`
                       : `https://wa.me/${wa}?text=${encodeURIComponent(greeting)}`
                     return (
                       <a
-                        key={name}
+                        key={pid || name}
                         href={href}
                         target={isEmail ? '_self' : '_blank'}
                         rel="noopener noreferrer"
@@ -135,7 +96,7 @@ export default function WhatsAppFloat() {
                         }}
                       >
                         {isEmail
-                          ? <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                          ? <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>
                           : <WhatsAppIcon size={12} fill="#16a34a" />
                         }
                         {name}

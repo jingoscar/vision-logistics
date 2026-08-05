@@ -1,5 +1,7 @@
 import { Routes, Route } from 'react-router-dom'
 import ScrollToTop from './components/ScrollToTop'
+import RouteSeo from './components/RouteSeo'
+import Analytics from './components/Analytics'
 import PublicLayout from './components/PublicLayout'
 import Home from './pages/Home'
 import AboutUs from './pages/AboutUs'
@@ -27,6 +29,8 @@ function App() {
   return (
     <>
       <ScrollToTop />
+      <RouteSeo />
+      <Analytics />
       <Routes>
         {/* ── Public site ── */}
         <Route element={<PublicLayout />}>

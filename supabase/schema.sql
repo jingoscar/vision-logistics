@@ -101,13 +101,41 @@ create table if not exists public.contact_details (
   updated_at      timestamptz not null default now()
 );
 
+-- ----------------------------------------------------------------------------
+-- 5. CONTACT DIRECTORY  (departments → people; drives the /contact team grid
+--    AND the floating WhatsApp button — single source of truth)
+-- ----------------------------------------------------------------------------
+create table if not exists public.contact_departments (
+  id         uuid primary key default gen_random_uuid(),
+  name       text not null default '',
+  greeting   text not null default '',
+  sort_order integer not null default 0,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.contact_people (
+  id            uuid primary key default gen_random_uuid(),
+  department_id uuid not null references public.contact_departments (id) on delete cascade,
+  name          text not null default '',
+  phone         text default '',
+  email         text default '',
+  whatsapp      text default '',
+  sort_order    integer not null default 0,
+  created_at    timestamptz not null default now()
+);
+
+create index if not exists contact_people_department_id_idx
+  on public.contact_people (department_id);
+
 -- ============================================================================
 --  ROW LEVEL SECURITY
 -- ============================================================================
-alter table public.profiles        enable row level security;
-alter table public.notices         enable row level security;
-alter table public.schedules       enable row level security;
-alter table public.contact_details enable row level security;
+alter table public.profiles            enable row level security;
+alter table public.notices             enable row level security;
+alter table public.schedules           enable row level security;
+alter table public.contact_details     enable row level security;
+alter table public.contact_departments enable row level security;
+alter table public.contact_people      enable row level security;
 
 -- ---- profiles ----
 drop policy if exists "profiles self or root read" on public.profiles;
@@ -154,6 +182,30 @@ create policy "contact read"
 drop policy if exists "contact admin write" on public.contact_details;
 create policy "contact admin write"
   on public.contact_details for all
+  using (public.current_role() in ('root', 'admin'))
+  with check (public.current_role() in ('root', 'admin'));
+
+-- ---- contact_departments ----
+drop policy if exists "departments read" on public.contact_departments;
+create policy "departments read"
+  on public.contact_departments for select
+  using (true);
+
+drop policy if exists "departments admin write" on public.contact_departments;
+create policy "departments admin write"
+  on public.contact_departments for all
+  using (public.current_role() in ('root', 'admin'))
+  with check (public.current_role() in ('root', 'admin'));
+
+-- ---- contact_people ----
+drop policy if exists "people read" on public.contact_people;
+create policy "people read"
+  on public.contact_people for select
+  using (true);
+
+drop policy if exists "people admin write" on public.contact_people;
+create policy "people admin write"
+  on public.contact_people for all
   using (public.current_role() in ('root', 'admin'))
   with check (public.current_role() in ('root', 'admin'));
 
@@ -239,6 +291,49 @@ values (
   'https://www.facebook.com/profile.php?id=100077742033355'
 )
 on conflict (id) do nothing;
+
+-- Contact directory: departments + people (seeded only when both are empty).
+do $$
+declare
+  d_cs    uuid;
+  d_swk   uuid;
+  d_sbh   uuid;
+  d_ops   uuid;
+  d_sales uuid;
+begin
+  if not exists (select 1 from public.contact_departments) then
+    insert into public.contact_departments (name, greeting, sort_order)
+    values ('Customer Service', 'Hi! I need assistance with my shipment.', 0)
+    returning id into d_cs;
+
+    insert into public.contact_departments (name, greeting, sort_order)
+    values ('Shipment Status — Sarawak', 'Hi! I have an enquiry about my Sarawak shipment status.', 1)
+    returning id into d_swk;
+
+    insert into public.contact_departments (name, greeting, sort_order)
+    values ('Shipment Status — Sabah', 'Hi! I have an enquiry about my Sabah shipment status.', 2)
+    returning id into d_sbh;
+
+    insert into public.contact_departments (name, greeting, sort_order)
+    values ('Operations & Warehousing', 'Hi! I have an operations or warehousing enquiry.', 3)
+    returning id into d_ops;
+
+    insert into public.contact_departments (name, greeting, sort_order)
+    values ('Sales Department', 'Hi! I''m interested in your logistics services.', 4)
+    returning id into d_sales;
+
+    insert into public.contact_people (department_id, name, phone, email, whatsapp, sort_order)
+    values
+      (d_cs,    'Selly',     '011-3145 3943', 'operation1@visiontotallogistics.com.my', '60113145394', 0),
+      (d_cs,    'Fia',       '012-3235 199',  'operation2@visiontotallogistics.com.my', '60123235199', 1),
+      (d_swk,   'Hidayah',   '010-2553 493',  'operation3@visiontotallogistics.com.my', '60102553493', 0),
+      (d_sbh,   'Imma',      '',              'operation2@visiontotallogistics.com.my', '',            0),
+      (d_ops,   'Jenny',     '011-3145 3943', 'operation@visiontotallogistics.com.my',  '60113145394', 0),
+      (d_sales, 'CK Tan',    '017-8782 199',  'ck@visioninternational.com.my',          '60178782199', 0),
+      (d_sales, 'Jolene',    '016-4357 627',  'jolenesys@visioninternational.com.my',   '60164357627', 1),
+      (d_sales, 'Billy Yap', '010-8204 943',  'sales@visiontotallogistics.com.my',      '60108204943', 2);
+  end if;
+end $$;
 
 -- ============================================================================
 --  BOOTSTRAP THE ROOT USER

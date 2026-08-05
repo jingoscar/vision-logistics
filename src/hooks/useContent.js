@@ -4,6 +4,7 @@ import {
   DEFAULT_NOTICES,
   DEFAULT_SCHEDULES,
   DEFAULT_CONTACT,
+  DEFAULT_DIRECTORY,
 } from '../content/defaults'
 
 /* ── Row → component-shape mappers (snake_case DB → camelCase UI) ── */
@@ -44,6 +45,22 @@ export function mapContact(row) {
     warehouseHours: row.warehouse_hours,
     facebookUrl: row.facebook_url,
   }
+}
+
+/* Contact directory: departments (with nested people) → grid/WhatsApp shape. */
+export function mapDirectory(rows) {
+  return rows.map((d) => ({
+    id: d.id,
+    dept: d.name,
+    greeting: d.greeting || '',
+    people: (d.contact_people || []).map((p) => ({
+      id: p.id,
+      name: p.name,
+      phone: p.phone || '',
+      email: p.email || '',
+      wa: p.whatsapp || null,
+    })),
+  }))
 }
 
 /**
@@ -123,4 +140,29 @@ export function useContact() {
   }, [])
 
   return { contact, loading }
+}
+
+export function useContactDirectory() {
+  const [directory, setDirectory] = useState(DEFAULT_DIRECTORY)
+  const [loading, setLoading] = useState(Boolean(supabase))
+
+  useEffect(() => {
+    if (!supabase) return
+    let active = true
+    ;(async () => {
+      const { data, error } = await supabase
+        .from('contact_departments')
+        .select('*, contact_people(*)')
+        .order('sort_order', { ascending: true })
+        .order('sort_order', { foreignTable: 'contact_people', ascending: true })
+      if (!active) return
+      if (!error && data) setDirectory(mapDirectory(data))
+      setLoading(false)
+    })()
+    return () => {
+      active = false
+    }
+  }, [])
+
+  return { directory, loading }
 }

@@ -96,6 +96,55 @@ export const DEFAULT_CONTACT = {
   facebookUrl: 'https://www.facebook.com/profile.php?id=100077742033355',
 }
 
+// Contact directory — departments + people. Drives the /contact team grid and
+// the floating WhatsApp button (single source of truth). `wa` = WhatsApp number
+// (digits only) or null when the person has no WhatsApp.
+export const DEFAULT_DIRECTORY = [
+  {
+    id: 'seed-cs',
+    dept: 'Customer Service',
+    greeting: 'Hi! I need assistance with my shipment.',
+    people: [
+      { id: 'seed-cs-1', name: 'Selly', phone: '011-3145 3943', email: 'operation1@visiontotallogistics.com.my', wa: '60113145394' },
+      { id: 'seed-cs-2', name: 'Fia', phone: '012-3235 199', email: 'operation2@visiontotallogistics.com.my', wa: '60123235199' },
+    ],
+  },
+  {
+    id: 'seed-swk',
+    dept: 'Shipment Status — Sarawak',
+    greeting: 'Hi! I have an enquiry about my Sarawak shipment status.',
+    people: [
+      { id: 'seed-swk-1', name: 'Hidayah', phone: '010-2553 493', email: 'operation3@visiontotallogistics.com.my', wa: '60102553493' },
+    ],
+  },
+  {
+    id: 'seed-sbh',
+    dept: 'Shipment Status — Sabah',
+    greeting: 'Hi! I have an enquiry about my Sabah shipment status.',
+    people: [
+      { id: 'seed-sbh-1', name: 'Imma', phone: '', email: 'operation2@visiontotallogistics.com.my', wa: null },
+    ],
+  },
+  {
+    id: 'seed-ops',
+    dept: 'Operations & Warehousing',
+    greeting: 'Hi! I have an operations or warehousing enquiry.',
+    people: [
+      { id: 'seed-ops-1', name: 'Jenny', phone: '011-3145 3943', email: 'operation@visiontotallogistics.com.my', wa: '60113145394' },
+    ],
+  },
+  {
+    id: 'seed-sales',
+    dept: 'Sales Department',
+    greeting: "Hi! I'm interested in your logistics services.",
+    people: [
+      { id: 'seed-sales-1', name: 'CK Tan', phone: '017-8782 199', email: 'ck@visioninternational.com.my', wa: '60178782199' },
+      { id: 'seed-sales-2', name: 'Jolene', phone: '016-4357 627', email: 'jolenesys@visioninternational.com.my', wa: '60164357627' },
+      { id: 'seed-sales-3', name: 'Billy Yap', phone: '010-8204 943', email: 'sales@visiontotallogistics.com.my', wa: '60108204943' },
+    ],
+  },
+]
+
 // Colour presets shared by the admin editors (Tailwind badge classes).
 export const BADGE_COLORS = [
   { label: 'Blue', value: 'bg-blue-100 text-blue-700' },
