@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect width="1200" height="720" fill="#ffffff"/>
+  <!-- Header -->
+  <rect width="1200" height="150" fill="#0B2665"/>
+  <rect x="0" y="150" width="1200" height="6" fill="#0ea5e9"/>
+  <text x="60" y="66" fill="#7dd3fc" font-size="20" font-weight="700" letter-spacing="3">VISION TOTAL LOGISTICS</text>
+  <text x="60" y="112" fill="#ffffff" font-size="40" font-weight="800">Frozen &amp; Chill Sailing Schedule</text>
+  <text x="1140" y="112" fill="#bae6fd" font-size="22" font-weight="600" text-anchor="end">Reefer LCL · Q3 2026</text>
+
+  <!-- Table header -->
+  <rect x="60" y="196" width="1080" height="52" rx="8" fill="#f0f9ff"/>
+  <g fill="#0369a1" font-size="18" font-weight="700">
+    <text x="80" y="229">Vessel</text>
+    <text x="300" y="229">Voyage</text>
+    <text x="430" y="229">ETD Port Klang</text>
+    <text x="600" y="229">ETA Kuching</text>
+    <text x="760" y="229">ETA Bintulu</text>
+    <text x="910" y="229">ETA K. Kinabalu</text>
+    <text x="1075" y="229">Cut-off</text>
+  </g>
+
+  <!-- Rows -->
+  <g font-size="18" fill="#334155">
+    <rect x="60" y="256" width="1080" height="60" fill="#ffffff"/>
+    <text x="80" y="293" font-weight="600" fill="#0f172a">Reefer Star</text><text x="300" y="293">R.021N</text><text x="430" y="293">04 Aug</text><text x="600" y="293">07 Aug</text><text x="760" y="293">08 Aug</text><text x="910" y="293">10 Aug</text><text x="1075" y="293">01 Aug</text>
+    <rect x="60" y="316" width="1080" height="60" fill="#f8fafc"/>
+    <text x="80" y="353" font-weight="600" fill="#0f172a">Reefer Star</text><text x="300" y="353">R.022N</text><text x="430" y="353">11 Aug</text><text x="600" y="353">14 Aug</text><text x="760" y="353">15 Aug</text><text x="910" y="353">17 Aug</text><text x="1075" y="353">08 Aug</text>
+    <rect x="60" y="376" width="1080" height="60" fill="#ffffff"/>
+    <text x="80" y="413" font-weight="600" fill="#0f172a">Cold Pride</text><text x="300" y="413">R.023N</text><text x="430" y="413">18 Aug</text><text x="600" y="413">21 Aug</text><text x="760" y="413">22 Aug</text><text x="910" y="413">24 Aug</text><text x="1075" y="413">15 Aug</text>
+    <rect x="60" y="436" width="1080" height="60" fill="#f8fafc"/>
+    <text x="80" y="473" font-weight="600" fill="#0f172a">Cold Pride</text><text x="300" y="473">R.024N</text><text x="430" y="473">25 Aug</text><text x="600" y="473">28 Aug</text><text x="760" y="473">29 Aug</text><text x="910" y="473">31 Aug</text><text x="1075" y="473">22 Aug</text>
+    <rect x="60" y="496" width="1080" height="60" fill="#ffffff"/>
+    <text x="80" y="533" font-weight="600" fill="#0f172a">Arctic Link</text><text x="300" y="533">R.025N</text><text x="430" y="533">01 Sep</text><text x="600" y="533">04 Sep</text><text x="760" y="533">05 Sep</text><text x="910" y="533">07 Sep</text><text x="1075" y="533">29 Aug</text>
+    <rect x="60" y="556" width="1080" height="60" fill="#f8fafc"/>
+    <text x="80" y="593" font-weight="600" fill="#0f172a">Arctic Link</text><text x="300" y="593">R.026N</text><text x="430" y="593">08 Sep</text><text x="600" y="593">11 Sep</text><text x="760" y="593">12 Sep</text><text x="910" y="593">14 Sep</text><text x="1075" y="593">05 Sep</text>
+  </g>
+  <rect x="60" y="256" width="1080" height="360" rx="8" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+
+  <text x="60" y="670" fill="#64748b" font-size="16">Reefer temperature settings confirmed at booking. Sample schedule — dates indicative and subject to change.</text>
+</svg>

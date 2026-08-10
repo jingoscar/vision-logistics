@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect width="1200" height="720" fill="#ffffff"/>
+  <rect width="1200" height="150" fill="#0B2665"/>
+  <rect x="0" y="150" width="1200" height="6" fill="#0ea5e9"/>
+  <text x="60" y="66" fill="#7dd3fc" font-size="20" font-weight="700" letter-spacing="3">VISION TOTAL LOGISTICS</text>
+  <text x="60" y="112" fill="#ffffff" font-size="40" font-weight="800">Frozen &amp; Chill — Temperature Guide</text>
+  <text x="1140" y="112" fill="#bae6fd" font-size="22" font-weight="600" text-anchor="end">Reefer · Page 2</text>
+
+  <rect x="60" y="196" width="1080" height="52" rx="8" fill="#f0f9ff"/>
+  <g fill="#0369a1" font-size="18" font-weight="700">
+    <text x="80" y="229">Commodity</text>
+    <text x="420" y="229">Set Point</text>
+    <text x="640" y="229">Range</text>
+    <text x="860" y="229">Ventilation</text>
+  </g>
+
+  <g font-size="18" fill="#334155">
+    <rect x="60" y="256" width="1080" height="60" fill="#ffffff"/>
+    <text x="80" y="293" font-weight="600" fill="#0f172a">Frozen seafood</text><text x="420" y="293">-18 °C</text><text x="640" y="293">-18 to -22 °C</text><text x="860" y="293">Closed</text>
+    <rect x="60" y="316" width="1080" height="60" fill="#f8fafc"/>
+    <text x="80" y="353" font-weight="600" fill="#0f172a">Ice cream</text><text x="420" y="353">-22 °C</text><text x="640" y="353">-22 to -25 °C</text><text x="860" y="353">Closed</text>
+    <rect x="60" y="376" width="1080" height="60" fill="#ffffff"/>
+    <text x="80" y="413" font-weight="600" fill="#0f172a">Chilled meat</text><text x="420" y="413">0 °C</text><text x="640" y="413">-1 to +2 °C</text><text x="860" y="413">10 %</text>
+    <rect x="60" y="436" width="1080" height="60" fill="#f8fafc"/>
+    <text x="80" y="473" font-weight="600" fill="#0f172a">Dairy</text><text x="420" y="473">+4 °C</text><text x="640" y="473">+2 to +6 °C</text><text x="860" y="473">15 %</text>
+    <rect x="60" y="496" width="1080" height="60" fill="#ffffff"/>
+    <text x="80" y="533" font-weight="600" fill="#0f172a">Fresh produce</text><text x="420" y="533">+8 °C</text><text x="640" y="533">+6 to +12 °C</text><text x="860" y="533">25 %</text>
+    <rect x="60" y="556" width="1080" height="60" fill="#f8fafc"/>
+    <text x="80" y="593" font-weight="600" fill="#0f172a">Pharmaceuticals</text><text x="420" y="593">+5 °C</text><text x="640" y="593">+2 to +8 °C</text><text x="860" y="593">Closed</text>
+  </g>
+  <rect x="60" y="256" width="1080" height="360" rx="8" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+
+  <text x="60" y="670" fill="#64748b" font-size="16">Confirm exact set points at booking. Sample reference guide — settings indicative and subject to change.</text>
+</svg>

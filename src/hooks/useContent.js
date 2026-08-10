@@ -23,11 +23,18 @@ export function mapNotice(row) {
 }
 
 export function mapSchedule(row) {
+  const images =
+    Array.isArray(row.images) && row.images.length > 0
+      ? row.images.filter(Boolean)
+      : row.file_url
+        ? [row.file_url]
+        : []
   return {
     id: row.id,
     title: row.title,
     desc: row.description,
-    file: row.file_url,
+    images,
+    file: images[0] || row.file_url || '',
     tag: row.tag,
     tagColor: row.tag_color,
   }

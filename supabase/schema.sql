@@ -79,10 +79,20 @@ create table if not exists public.schedules (
   tag         text not null default '',
   tag_color   text not null default 'bg-blue-100 text-blue-700',
   file_url    text default '',
+  images      text[] not null default '{}',
   sort_order  integer not null default 0,
   created_at  timestamptz not null default now(),
   updated_at  timestamptz not null default now()
 );
+
+-- Backfill for existing installs (safe to re-run): add the images column and
+-- seed it from any legacy single file_url so nothing is lost.
+alter table public.schedules
+  add column if not exists images text[] not null default '{}';
+update public.schedules
+  set images = array[file_url]
+  where coalesce(array_length(images, 1), 0) = 0
+    and coalesce(file_url, '') <> '';
 
 -- ----------------------------------------------------------------------------
 -- 4. CONTACT DETAILS  (single row, id = 1)
@@ -260,21 +270,25 @@ select * from (values
 ) as v(date, category, category_color, title, body, urgent, published)
 where not exists (select 1 from public.notices);
 
-insert into public.schedules (title, description, tag, tag_color, file_url, sort_order)
+insert into public.schedules (title, description, tag, tag_color, file_url, images, sort_order)
 select * from (values
   ('Dry / Ambient Schedule',
    'LCL dry cargo consolidation sailing schedule — week-by-week departure dates from Port Klang to East Malaysia.',
-   'LCL', 'bg-blue-100 text-blue-700', '/schedules/dry-ambient.pdf', 0),
+   'LCL', 'bg-blue-100 text-blue-700', '/schedules/dry-ambient.svg',
+   array['/schedules/dry-ambient.svg', '/schedules/dry-ambient-2.svg'], 0),
   ('Frozen & Chill Schedule',
    'LCL reefer (frozen & chilled) consolidation sailing schedule for temperature-sensitive cargo.',
-   'Reefer', 'bg-sky-100 text-sky-700', '/schedules/frozen-chill.pdf', 1),
+   'Reefer', 'bg-sky-100 text-sky-700', '/schedules/frozen-chill.svg',
+   array['/schedules/frozen-chill.svg', '/schedules/frozen-chill-2.svg'], 1),
   ('FCL Dry / Ambient Schedule',
    'Full container load (FCL) dry cargo sailing schedule for direct Port Klang to Sabah & Sarawak services.',
-   'FCL', 'bg-indigo-100 text-indigo-700', '/schedules/fcl-dry-ambient.pdf', 2),
+   'FCL', 'bg-indigo-100 text-indigo-700', '/schedules/fcl-dry-ambient.svg',
+   array['/schedules/fcl-dry-ambient.svg', '/schedules/fcl-dry-ambient-2.svg'], 2),
   ('FCL Frozen & Chill Schedule',
    'Full container load reefer (frozen & chilled) sailing schedule for direct FCL shipments to East Malaysia.',
-   'FCL Reefer', 'bg-teal-100 text-teal-700', '/schedules/fcl-reefer-chill.pdf', 3)
-) as v(title, description, tag, tag_color, file_url, sort_order)
+   'FCL Reefer', 'bg-teal-100 text-teal-700', '/schedules/fcl-reefer-chill.svg',
+   array['/schedules/fcl-reefer-chill.svg', '/schedules/fcl-reefer-chill-2.svg'], 3)
+) as v(title, description, tag, tag_color, file_url, images, sort_order)
 where not exists (select 1 from public.schedules);
 
 insert into public.contact_details (id, address, phone, phone_label, phone_href, email, whatsapp_number, office_hours, warehouse_hours, facebook_url)

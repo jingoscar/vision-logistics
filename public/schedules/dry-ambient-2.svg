@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect width="1200" height="720" fill="#ffffff"/>
+  <rect width="1200" height="150" fill="#0B2665"/>
+  <rect x="0" y="150" width="1200" height="6" fill="#2563eb"/>
+  <text x="60" y="66" fill="#93c5fd" font-size="20" font-weight="700" letter-spacing="3">VISION TOTAL LOGISTICS</text>
+  <text x="60" y="112" fill="#ffffff" font-size="40" font-weight="800">Dry / Ambient — Southbound Return</text>
+  <text x="1140" y="112" fill="#bfdbfe" font-size="22" font-weight="600" text-anchor="end">LCL · Page 2</text>
+
+  <rect x="60" y="196" width="1080" height="52" rx="8" fill="#eff6ff"/>
+  <g fill="#1e3a8a" font-size="18" font-weight="700">
+    <text x="80" y="229">Vessel</text>
+    <text x="300" y="229">Voyage</text>
+    <text x="430" y="229">ETD K. Kinabalu</text>
+    <text x="620" y="229">ETA Bintulu</text>
+    <text x="770" y="229">ETA Kuching</text>
+    <text x="930" y="229">ETA Port Klang</text>
+    <text x="1090" y="229">Cut-off</text>
+  </g>
+
+  <g font-size="18" fill="#334155">
+    <rect x="60" y="256" width="1080" height="60" fill="#ffffff"/>
+    <text x="80" y="293" font-weight="600" fill="#0f172a">Vision Star</text><text x="300" y="293">V.031S</text><text x="430" y="293">11 Aug</text><text x="620" y="293">13 Aug</text><text x="770" y="293">14 Aug</text><text x="930" y="293">17 Aug</text><text x="1090" y="293">09 Aug</text>
+    <rect x="60" y="316" width="1080" height="60" fill="#f8fafc"/>
+    <text x="80" y="353" font-weight="600" fill="#0f172a">Vision Star</text><text x="300" y="353">V.032S</text><text x="430" y="353">18 Aug</text><text x="620" y="353">20 Aug</text><text x="770" y="353">21 Aug</text><text x="930" y="353">24 Aug</text><text x="1090" y="353">16 Aug</text>
+    <rect x="60" y="376" width="1080" height="60" fill="#ffffff"/>
+    <text x="80" y="413" font-weight="600" fill="#0f172a">Ocean Pride</text><text x="300" y="413">V.033S</text><text x="430" y="413">25 Aug</text><text x="620" y="413">27 Aug</text><text x="770" y="413">28 Aug</text><text x="930" y="413">31 Aug</text><text x="1090" y="413">23 Aug</text>
+    <rect x="60" y="436" width="1080" height="60" fill="#f8fafc"/>
+    <text x="80" y="473" font-weight="600" fill="#0f172a">Ocean Pride</text><text x="300" y="473">V.034S</text><text x="430" y="473">01 Sep</text><text x="620" y="473">03 Sep</text><text x="770" y="473">04 Sep</text><text x="930" y="473">07 Sep</text><text x="1090" y="473">30 Aug</text>
+    <rect x="60" y="496" width="1080" height="60" fill="#ffffff"/>
+    <text x="80" y="533" font-weight="600" fill="#0f172a">East Link</text><text x="300" y="533">V.035S</text><text x="430" y="533">08 Sep</text><text x="620" y="533">10 Sep</text><text x="770" y="533">11 Sep</text><text x="930" y="533">14 Sep</text><text x="1090" y="533">06 Sep</text>
+    <rect x="60" y="556" width="1080" height="60" fill="#f8fafc"/>
+    <text x="80" y="593" font-weight="600" fill="#0f172a">East Link</text><text x="300" y="593">V.036S</text><text x="430" y="593">15 Sep</text><text x="620" y="593">17 Sep</text><text x="770" y="593">18 Sep</text><text x="930" y="593">21 Sep</text><text x="1090" y="593">13 Sep</text>
+  </g>
+  <rect x="60" y="256" width="1080" height="360" rx="8" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+
+  <text x="60" y="670" fill="#64748b" font-size="16">Southbound return sailings (East → West Malaysia). Sample schedule — dates indicative and subject to change.</text>
+</svg>

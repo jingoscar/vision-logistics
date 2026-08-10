@@ -1,21 +1,29 @@
 import PageHero from '../components/PageHero'
 import { Link } from 'react-router-dom'
+import { useState } from 'react'
 import { useSchedules } from '../hooks/useContent'
+import SchedulePreviewModal from '../components/SchedulePreviewModal'
+import { downloadScheduleImages } from '../lib/scheduleDownload'
 import {
   DocumentArrowDownIcon,
   ArrowRightIcon,
   InformationCircleIcon,
+  ArrowDownTrayIcon,
+  EyeIcon,
+  PhotoIcon,
+  Square2StackIcon,
 } from '@heroicons/react/24/outline'
 
 export default function SailingSchedule() {
   const { schedules: SCHEDULES } = useSchedules()
+  const [preview, setPreview] = useState(null)
 
   return (
     <>
       <PageHero
         badge="Resources"
         title="Sailing Schedule"
-        subtitle="Download the latest sailing schedules for sea freight services from West to East Malaysia."
+        subtitle="Preview and download the latest sailing schedules for sea freight services from West to East Malaysia."
       />
 
       <section className="bg-white py-20 md:py-28">
@@ -33,36 +41,18 @@ export default function SailingSchedule() {
           </div>
 
           <div className="text-center mb-12">
-            <span className="text-blue-600 font-semibold text-sm uppercase tracking-widest">Download Schedules</span>
+            <span className="text-blue-600 font-semibold text-sm uppercase tracking-widest">Preview &amp; Download</span>
             <h2 className="mt-3 text-3xl font-extrabold" style={{ color: '#0B2665' }}>
               Available Schedule Types
             </h2>
+            <p className="mt-3 text-slate-500 text-sm">
+              Click any schedule to open a full preview before you download.
+            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
             {SCHEDULES.map((s) => (
-              <div
-                key={s.id ?? s.title}
-                className="bg-white border border-slate-100 rounded-2xl p-7 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 group flex flex-col"
-              >
-                <div className="flex items-start justify-between mb-4">
-                  <div className="w-12 h-12 bg-blue-100 group-hover:bg-blue-600 rounded-xl flex items-center justify-center transition-colors duration-300">
-                    <DocumentArrowDownIcon className="w-6 h-6 text-blue-700 group-hover:text-white transition-colors duration-300" />
-                  </div>
-                  <span className={`text-xs font-bold px-3 py-1 rounded-full ${s.tagColor}`}>{s.tag}</span>
-                </div>
-                <h3 className="font-extrabold text-base mb-2" style={{ color: '#0B2665' }}>{s.title}</h3>
-                <p className="text-slate-500 text-sm leading-relaxed mb-6 flex-1">{s.desc}</p>
-                <a
-                  href={s.file}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2 w-full py-3 rounded-xl border-2 border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white font-semibold text-sm transition-all duration-200"
-                >
-                  <DocumentArrowDownIcon className="w-4 h-4" />
-                  Download Schedule
-                </a>
-              </div>
+              <ScheduleCard key={s.id ?? s.title} schedule={s} onPreview={() => setPreview(s)} />
             ))}
           </div>
         </div>
@@ -85,6 +75,111 @@ export default function SailingSchedule() {
           </Link>
         </div>
       </section>
+
+      {preview && <SchedulePreviewModal schedule={preview} onClose={() => setPreview(null)} />}
     </>
+  )
+}
+
+/* One schedule card: image thumbnail that opens a preview; quick download icon. */
+function ScheduleCard({ schedule: s, onPreview }) {
+  const [thumbError, setThumbError] = useState(false)
+  const images = s.images?.length ? s.images : s.file ? [s.file] : []
+  const cover = images[0] || ''
+  const count = images.length
+
+  const openPreview = () => onPreview()
+  const onKeyDown = (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault()
+      onPreview()
+    }
+  }
+  const downloadAll = (e) => {
+    e.stopPropagation()
+    downloadScheduleImages(images, s.title)
+  }
+
+  return (
+    <div
+      role="button"
+      tabIndex={0}
+      onClick={openPreview}
+      onKeyDown={onKeyDown}
+      aria-label={`Preview ${s.title}`}
+      className="group cursor-pointer bg-white border border-slate-100 rounded-2xl overflow-hidden hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 flex flex-col"
+    >
+      {/* Thumbnail */}
+      <div className="relative h-52 bg-slate-100 overflow-hidden">
+        {thumbError || !cover ? (
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-slate-300">
+            <PhotoIcon className="w-10 h-10" />
+            <span className="text-xs text-slate-400">Preview not available yet</span>
+          </div>
+        ) : (
+          <img
+            src={cover}
+            alt={`${s.title} preview`}
+            loading="lazy"
+            onError={() => setThumbError(true)}
+            className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+          />
+        )}
+
+        {/* Tag badge */}
+        {s.tag && (
+          <span className={`absolute top-3 left-3 text-xs font-bold px-3 py-1 rounded-full shadow-sm ${s.tagColor}`}>
+            {s.tag}
+          </span>
+        )}
+
+        {/* Multi-image badge */}
+        {count > 1 && (
+          <span className="absolute bottom-3 left-3 inline-flex items-center gap-1 text-[11px] font-semibold text-white bg-slate-900/70 backdrop-blur px-2.5 py-1 rounded-full">
+            <Square2StackIcon className="w-3.5 h-3.5" /> {count} images
+          </span>
+        )}
+
+        {/* Quick download (doesn't open the preview) */}
+        {count > 0 && (
+          <button
+            type="button"
+            onClick={downloadAll}
+            title={count > 1 ? `Download all ${count} images` : 'Download schedule'}
+            aria-label={`Download ${s.title}`}
+            className="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 backdrop-blur text-slate-700 hover:bg-blue-600 hover:text-white flex items-center justify-center shadow-sm transition-colors"
+          >
+            <ArrowDownTrayIcon className="w-4 h-4" />
+          </button>
+        )}
+
+        {/* Hover overlay hint */}
+        <div className="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/35 transition-colors duration-300 flex items-center justify-center">
+          <span className="flex items-center gap-2 text-white font-semibold text-sm px-4 py-2 rounded-full bg-blue-600/90 opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all duration-300">
+            <EyeIcon className="w-4 h-4" /> Preview
+          </span>
+        </div>
+      </div>
+
+      {/* Body */}
+      <div className="p-6 flex flex-col flex-1">
+        <h3 className="font-extrabold text-base mb-2" style={{ color: '#0B2665' }}>{s.title}</h3>
+        <p className="text-slate-500 text-sm leading-relaxed mb-5 flex-1">{s.desc}</p>
+        <div className="flex items-center justify-between">
+          <span className="inline-flex items-center gap-1.5 text-blue-600 font-semibold text-sm">
+            <EyeIcon className="w-4 h-4" /> Click to preview
+          </span>
+          {count > 0 && (
+            <button
+              type="button"
+              onClick={downloadAll}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 hover:text-blue-600 transition-colors"
+            >
+              <DocumentArrowDownIcon className="w-4 h-4" /> {count > 1 ? `Download all (${count})` : 'Download'}
+            </button>
+          )}
+        </div>
+      </div>
+    </div>
   )
 }

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <rect width="1200" height="720" fill="#ffffff"/>
+  <!-- Header -->
+  <rect width="1200" height="150" fill="#0B2665"/>
+  <rect x="0" y="150" width="1200" height="6" fill="#0d9488"/>
+  <text x="60" y="66" fill="#5eead4" font-size="20" font-weight="700" letter-spacing="3">VISION TOTAL LOGISTICS</text>
+  <text x="60" y="112" fill="#ffffff" font-size="40" font-weight="800">FCL Reefer / Chill Schedule</text>
+  <text x="1140" y="112" fill="#99f6e4" font-size="22" font-weight="600" text-anchor="end">Full Container · Q3 2026</text>
+
+  <!-- Table header -->
+  <rect x="60" y="196" width="1080" height="52" rx="8" fill="#f0fdfa"/>
+  <g fill="#0f766e" font-size="18" font-weight="700">
+    <text x="80" y="229">Vessel</text>
+    <text x="300" y="229">Voyage</text>
+    <text x="430" y="229">ETD Port Klang</text>
+    <text x="600" y="229">ETA Kuching</text>
+    <text x="760" y="229">ETA Bintulu</text>
+    <text x="910" y="229">ETA K. Kinabalu</text>
+    <text x="1075" y="229">Cut-off</text>
+  </g>
+
+  <!-- Rows -->
+  <g font-size="18" fill="#334155">
+    <rect x="60" y="256" width="1080" height="60" fill="#ffffff"/>
+    <text x="80" y="293" font-weight="600" fill="#0f172a">Polar Carrier</text><text x="300" y="293">FR.201N</text><text x="430" y="293">06 Aug</text><text x="600" y="293">09 Aug</text><text x="760" y="293">10 Aug</text><text x="910" y="293">12 Aug</text><text x="1075" y="293">03 Aug</text>
+    <rect x="60" y="316" width="1080" height="60" fill="#f8fafc"/>
+    <text x="80" y="353" font-weight="600" fill="#0f172a">Polar Carrier</text><text x="300" y="353">FR.202N</text><text x="430" y="353">13 Aug</text><text x="600" y="353">16 Aug</text><text x="760" y="353">17 Aug</text><text x="910" y="353">19 Aug</text><text x="1075" y="353">10 Aug</text>
+    <rect x="60" y="376" width="1080" height="60" fill="#ffffff"/>
+    <text x="80" y="413" font-weight="600" fill="#0f172a">Frost Express</text><text x="300" y="413">FR.203N</text><text x="430" y="413">20 Aug</text><text x="600" y="413">23 Aug</text><text x="760" y="413">24 Aug</text><text x="910" y="413">26 Aug</text><text x="1075" y="413">17 Aug</text>
+    <rect x="60" y="436" width="1080" height="60" fill="#f8fafc"/>
+    <text x="80" y="473" font-weight="600" fill="#0f172a">Frost Express</text><text x="300" y="473">FR.204N</text><text x="430" y="473">27 Aug</text><text x="600" y="473">30 Aug</text><text x="760" y="473">31 Aug</text><text x="910" y="473">02 Sep</text><text x="1075" y="473">24 Aug</text>
+    <rect x="60" y="496" width="1080" height="60" fill="#ffffff"/>
+    <text x="80" y="533" font-weight="600" fill="#0f172a">Chill Link</text><text x="300" y="533">FR.205N</text><text x="430" y="533">03 Sep</text><text x="600" y="533">06 Sep</text><text x="760" y="533">07 Sep</text><text x="910" y="533">09 Sep</text><text x="1075" y="533">31 Aug</text>
+    <rect x="60" y="556" width="1080" height="60" fill="#f8fafc"/>
+    <text x="80" y="593" font-weight="600" fill="#0f172a">Chill Link</text><text x="300" y="593">FR.206N</text><text x="430" y="593">10 Sep</text><text x="600" y="593">13 Sep</text><text x="760" y="593">14 Sep</text><text x="910" y="593">16 Sep</text><text x="1075" y="593">07 Sep</text>
+  </g>
+  <rect x="60" y="256" width="1080" height="360" rx="8" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+
+  <text x="60" y="670" fill="#64748b" font-size="16">Reefer gensets available on request. Sample schedule — dates indicative and subject to change.</text>
+</svg>
