@@ -11,7 +11,7 @@ import {
 } from '@heroicons/react/24/outline'
 
 /* ── Replace with your Formspree form ID after signing up at formspree.io ── */
-const FORMSPREE_URL = 'https://formspree.io/f/YOUR_FORMSPREE_ID'
+const FORMSPREE_URL = 'https://formspree.io/f/testing123'
 
 const INIT = { name: '', company: '', email: '', phone: '', service: '', message: '', _gotcha: '' }
 
