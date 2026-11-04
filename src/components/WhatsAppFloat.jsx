@@ -37,7 +37,7 @@ export default function WhatsAppFloat() {
       {/* Popup panel */}
       {open && (
         <div
-          className="w-72 bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden"
+          className="w-72 bg-white rounded-2xl shadow-2xl border border-stone-100 overflow-hidden"
           style={{ boxShadow: '0 8px 40px rgba(0,0,0,0.18)' }}
         >
           {/* Header */}
@@ -57,7 +57,7 @@ export default function WhatsAppFloat() {
 
           {/* Intro */}
           <div className="px-4 pt-3 pb-1">
-            <p className="text-slate-500 text-xs leading-relaxed">
+            <p className="text-stone-500 text-xs leading-relaxed">
               Select the department you need — we&apos;ll open WhatsApp for you.
             </p>
           </div>
@@ -66,7 +66,7 @@ export default function WhatsAppFloat() {
           <div className="px-3 pb-3 pt-2 space-y-3 max-h-80 overflow-y-auto">
             {directory.map(({ id, dept, greeting, people }) => (
               <div key={id || dept}>
-                <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-1.5 px-1">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-stone-400 mb-1.5 px-1">
                   {dept}
                 </p>
                 <div className="flex flex-wrap gap-1.5">
@@ -83,20 +83,20 @@ export default function WhatsAppFloat() {
                         rel="noopener noreferrer"
                         className="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full border transition-colors duration-150"
                         style={isEmail
-                          ? { background: '#eff6ff', borderColor: '#bfdbfe', color: '#1d4ed8' }
+                          ? { background: '#f5f5f4', borderColor: '#d6d3d1', color: '#44403c' }
                           : { background: '#f0fdf4', borderColor: '#bbf7d0', color: '#15803d' }
                         }
                         onMouseEnter={e => {
-                          e.currentTarget.style.background = isEmail ? '#dbeafe' : '#dcfce7'
-                          e.currentTarget.style.borderColor = isEmail ? '#93c5fd' : '#86efac'
+                          e.currentTarget.style.background = isEmail ? '#e7e5e4' : '#dcfce7'
+                          e.currentTarget.style.borderColor = isEmail ? '#a8a29e' : '#86efac'
                         }}
                         onMouseLeave={e => {
-                          e.currentTarget.style.background = isEmail ? '#eff6ff' : '#f0fdf4'
-                          e.currentTarget.style.borderColor = isEmail ? '#bfdbfe' : '#bbf7d0'
+                          e.currentTarget.style.background = isEmail ? '#f5f5f4' : '#f0fdf4'
+                          e.currentTarget.style.borderColor = isEmail ? '#d6d3d1' : '#bbf7d0'
                         }}
                       >
                         {isEmail
-                          ? <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>
+                          ? <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#44403c" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>
                           : <WhatsAppIcon size={12} fill="#16a34a" />
                         }
                         {name}
@@ -109,7 +109,7 @@ export default function WhatsAppFloat() {
           </div>
 
           <div className="px-4 pb-3">
-            <p className="text-[10px] text-slate-300 text-center">
+            <p className="text-[10px] text-stone-300 text-center">
               Vision Total Logistics · WhatsApp Business
             </p>
           </div>

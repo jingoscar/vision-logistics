@@ -32,30 +32,6 @@ function AtomIcon({ height = '5.25rem', color = '#7ABDE0' }) {
   )
 }
 
-function HeroLogo() {
-  const fontSize = '5rem'
-  const atomH = `${parseFloat(fontSize) * 1.05}rem`
-  return (
-    <div style={{
-      display: 'inline-flex',
-      alignItems: 'center',
-      gap: '0px',
-      fontFamily: '"Impact", "Anton", "Franklin Gothic Heavy", "Arial Black", sans-serif',
-      fontSize,
-      fontWeight: 400,
-      color: '#FFFFFF',
-      letterSpacing: '0.03em',
-      lineHeight: 1,
-      userSelect: 'none',
-      textTransform: 'uppercase',
-    }}>
-      <span>VISI</span>
-      <AtomIcon height={atomH} color="#7ABDE0" />
-      <span>N</span>
-    </div>
-  )
-}
-
 const STATS = [
   { value: '2017', label: 'Established', sub: 'Klang, Selangor' },
   { value: '3+', label: 'Core Services', sub: 'Sea · Air · Warehouse' },
@@ -100,7 +76,7 @@ export default function Home() {
       {/* ─────────────────────────── HERO ─────────────────────────── */}
       <section
         className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16"
-        style={{ background: '#061230' }}
+        style={{ background: '#0c0a09' }}
       >
         {/* Video background */}
         <video
@@ -113,30 +89,19 @@ export default function Home() {
           playsInline
         />
         {/* dark overlay */}
-        <div className="absolute inset-0" style={{ background: 'rgba(6,18,48,0.60)' }} />
+        <div className="absolute inset-0" style={{ background: 'rgba(12,10,9,0.60)' }} />
 
         <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-24 text-center animate-fade-up">
-          <span className="inline-flex items-center bg-blue-600/20 text-blue-300 text-xs font-semibold uppercase tracking-widest px-4 py-1.5 rounded-full border border-blue-500/30 mb-6">
+          <span className="inline-flex items-center bg-white/10 text-stone-300 text-xs font-semibold uppercase tracking-widest px-4 py-1.5 rounded-full border border-white/20 mb-6">
             Est. 2017 · Klang, Selangor, Malaysia
           </span>
-          {/* Indigo Cascade logo badge */}
-          <div className="flex justify-center mt-4 mb-2">
-            <div
-              className="rounded-2xl overflow-hidden"
-              style={{ background: 'linear-gradient(135deg, #1e1b4b 0% 25%, #312e81 25% 50%, #3730a3 50% 75%, #4338ca 75% 100%)' }}
-            >
-              <div style={{ padding: '2rem 3rem' }}>
-                <HeroLogo />
-              </div>
-            </div>
-          </div>
-          <p className="mt-6 text-blue-100/75 text-base sm:text-lg max-w-xl mx-auto leading-relaxed">
+          <p className="mt-6 text-stone-300 text-base sm:text-lg max-w-xl mx-auto leading-relaxed">
             Connecting West Malaysia to East Malaysia with reliable sea freight, air freight, and warehousing solutions. Fully insured. Expert handling. One-stop service.
           </p>
           <div className="flex flex-wrap justify-center gap-4 mt-10">
             <Link
               to="/services"
-              className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold px-7 py-3.5 rounded-full transition-all duration-200 shadow-xl shadow-blue-900/50 hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 bg-white hover:bg-stone-200 text-stone-900 font-semibold px-7 py-3.5 rounded-full transition-all duration-200 shadow-xl shadow-black/30 hover:-translate-y-0.5"
             >
               Explore Services
               <ArrowRightIcon className="w-4 h-4" />
@@ -162,12 +127,12 @@ export default function Home() {
       {/* ─────────────────────── STATS BAR ─────────────────────── */}
       <section className="bg-white pb-4">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 overflow-hidden rounded-2xl border border-slate-100 shadow-xl divide-x divide-slate-100">
+          <div className="grid grid-cols-2 md:grid-cols-4 overflow-hidden rounded-2xl border border-stone-100 shadow-xl divide-x divide-stone-100">
             {STATS.map((s) => (
-              <div key={s.label} className="p-6 md:p-8 text-center hover:bg-blue-50 transition-colors">
-                <div className="text-2xl md:text-3xl font-extrabold mb-1" style={{ color: '#0B2665' }}>{s.value}</div>
-                <div className="text-xs font-bold text-blue-600 uppercase tracking-wide">{s.label}</div>
-                <div className="text-xs text-slate-400 mt-0.5">{s.sub}</div>
+              <div key={s.label} className="p-6 md:p-8 text-center hover:bg-stone-50 transition-colors">
+                <div className="text-2xl md:text-3xl font-extrabold mb-1" style={{ color: '#1c1917' }}>{s.value}</div>
+                <div className="text-xs font-bold text-stone-500 uppercase tracking-wide">{s.label}</div>
+                <div className="text-xs text-stone-400 mt-0.5">{s.sub}</div>
               </div>
             ))}
           </div>
@@ -185,16 +150,16 @@ export default function Home() {
             className="w-full h-full object-cover"
             style={{ objectPosition: 'center 30%' }}
           />
-          <div className="absolute inset-0 bg-blue-950/75" />
+          <div className="absolute inset-0 bg-stone-950/75" />
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
-            <span className="text-blue-300 font-semibold text-sm uppercase tracking-widest">Why Choose Us</span>
+            <span className="text-stone-400 font-semibold text-sm uppercase tracking-widest">Why Choose Us</span>
             <h2 className="mt-3 text-3xl md:text-4xl font-extrabold leading-tight text-white">
               What You Can Expect<br className="hidden sm:block" /> From Us
             </h2>
-            <p className="mt-4 text-blue-100/70 max-w-xl mx-auto text-sm md:text-base">
+            <p className="mt-4 text-stone-300 max-w-xl mx-auto text-sm md:text-base">
               We understand the complexities of modern logistics. Here is what sets us apart from the rest.
             </p>
           </div>
@@ -204,11 +169,11 @@ export default function Home() {
                 key={f.title}
                 className="bg-white/10 backdrop-blur-sm rounded-2xl p-7 border border-white/20 hover:bg-white/20 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group"
               >
-                <div className="w-12 h-12 bg-blue-500/30 group-hover:bg-blue-600 rounded-xl flex items-center justify-center mb-5 transition-colors duration-300">
-                  <f.icon className="w-6 h-6 text-blue-200 group-hover:text-white transition-colors duration-300" />
+                <div className="w-12 h-12 bg-white/10 group-hover:bg-white rounded-xl flex items-center justify-center mb-5 transition-colors duration-300">
+                  <f.icon className="w-6 h-6 text-stone-200 group-hover:text-stone-900 transition-colors duration-300" />
                 </div>
                 <h3 className="font-bold text-base mb-2 text-white">{f.title}</h3>
-                <p className="text-blue-100/70 text-sm leading-relaxed">{f.desc}</p>
+                <p className="text-stone-300 text-sm leading-relaxed">{f.desc}</p>
               </div>
             ))}
           </div>
@@ -220,15 +185,15 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-14 gap-4">
             <div>
-              <span className="text-blue-600 font-semibold text-sm uppercase tracking-widest">What We Offer</span>
-              <h2 className="mt-3 text-3xl md:text-4xl font-extrabold" style={{ color: '#0B2665' }}>Our Logistics Services</h2>
-              <p className="mt-3 text-slate-500 max-w-lg text-sm md:text-base">
+              <span className="text-stone-500 font-semibold text-sm uppercase tracking-widest">What We Offer</span>
+              <h2 className="mt-3 text-3xl md:text-4xl font-extrabold" style={{ color: '#1c1917' }}>Our Logistics Services</h2>
+              <p className="mt-3 text-stone-500 max-w-lg text-sm md:text-base">
                 Comprehensive solutions tailored to your cargo needs, wherever your destination.
               </p>
             </div>
             <Link
               to="/services"
-              className="inline-flex items-center gap-1.5 text-blue-600 hover:text-blue-800 font-semibold text-sm transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 text-stone-900 hover:text-stone-600 font-semibold text-sm transition-colors whitespace-nowrap"
             >
               View All Services <ArrowRightIcon className="w-4 h-4" />
             </Link>
@@ -248,15 +213,15 @@ export default function Home() {
                   className="absolute inset-0 w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                 />
                 {/* Overlay */}
-                <div className="absolute inset-0 bg-blue-950/60" />
+                <div className="absolute inset-0 bg-stone-950/60" />
                 {/* Content */}
                 <div className="relative z-10 p-8 flex flex-col h-full">
                   <div className="w-14 h-14 bg-white/15 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
                     <s.icon className="w-7 h-7 text-white" />
                   </div>
                   <h3 className="text-xl font-bold mb-3 text-white">{s.name}</h3>
-                  <p className="text-blue-100/80 text-sm leading-relaxed mb-5">{s.desc}</p>
-                  <span className="inline-flex items-center gap-1.5 text-blue-200 text-sm font-semibold group-hover:gap-3 transition-all duration-200 mt-auto">
+                  <p className="text-stone-200 text-sm leading-relaxed mb-5">{s.desc}</p>
+                  <span className="inline-flex items-center gap-1.5 text-white text-sm font-semibold group-hover:gap-3 transition-all duration-200 mt-auto">
                     Learn More <ArrowRightIcon className="w-4 h-4" />
                   </span>
                 </div>
@@ -269,19 +234,19 @@ export default function Home() {
       {/* ─────────────────────── CTA BANNER ─────────────────────── */}
       <section
         className="py-20 md:py-28"
-        style={{ background: 'linear-gradient(135deg, #0B2665 0%, #061230 100%)' }}
+        style={{ background: 'linear-gradient(135deg, #292524 0%, #0c0a09 100%)' }}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-4">
             Ready to Ship with Confidence?
           </h2>
-          <p className="text-blue-200 text-sm md:text-base max-w-xl mx-auto mb-10">
+          <p className="text-stone-300 text-sm md:text-base max-w-xl mx-auto mb-10">
             Reach out to our team and let us craft the right logistics solution for your business needs.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold px-8 py-4 rounded-full transition-all duration-200 shadow-xl shadow-blue-900/50 hover:-translate-y-0.5"
+              className="inline-flex items-center gap-2 bg-white hover:bg-stone-200 text-stone-900 font-semibold px-8 py-4 rounded-full transition-all duration-200 shadow-xl shadow-black/30 hover:-translate-y-0.5"
             >
               <PhoneIcon className="w-5 h-5" />
               Contact Us Today

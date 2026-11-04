@@ -5,7 +5,7 @@ export default function PageHero({ badge, title, subtitle }) {
   return (
     <section
       className="relative pt-32 pb-20 overflow-hidden"
-      style={{ background: 'linear-gradient(135deg, #0B2665 0%, #061230 100%)' }}
+      style={{ background: 'linear-gradient(135deg, #292524 0%, #0c0a09 100%)' }}
     >
       {/* subtle grid pattern */}
       <div
@@ -15,12 +15,12 @@ export default function PageHero({ badge, title, subtitle }) {
       {/* glow */}
       <div
         className="absolute top-0 right-0 w-96 h-96 rounded-full blur-3xl opacity-10"
-        style={{ background: '#2563EB' }}
+        style={{ background: '#a8a29e' }}
       />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         {badge && (
-          <span className="inline-block bg-blue-600/20 text-blue-300 text-xs font-semibold uppercase tracking-widest px-4 py-1.5 rounded-full border border-blue-500/30 mb-5">
+          <span className="inline-block bg-white/10 text-stone-300 text-xs font-semibold uppercase tracking-widest px-4 py-1.5 rounded-full border border-white/20 mb-5">
             {badge}
           </span>
         )}
@@ -28,7 +28,7 @@ export default function PageHero({ badge, title, subtitle }) {
           {title}
         </h1>
         {subtitle && (
-          <p className="mt-4 text-blue-200/80 text-base md:text-lg max-w-2xl mx-auto">
+          <p className="mt-4 text-stone-300 text-base md:text-lg max-w-2xl mx-auto">
             {subtitle}
           </p>
         )}

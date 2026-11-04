@@ -65,7 +65,7 @@ export default function ContactUs() {
     }
   }
 
-  const inputCls = 'w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent transition'
+  const inputCls = 'w-full bg-white border border-stone-200 rounded-xl px-4 py-3 text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-stone-400 focus:border-transparent transition'
 
   return (
     <>
@@ -81,8 +81,8 @@ export default function ContactUs() {
 
             {/* ── Enquiry Form ── */}
             <div className="lg:col-span-3">
-              <span className="text-blue-600 font-semibold text-sm uppercase tracking-widest">Send Us a Message</span>
-              <h2 className="mt-2 text-2xl font-extrabold mb-7" style={{ color: '#0B2665' }}>
+              <span className="text-stone-500 font-semibold text-sm uppercase tracking-widest">Send Us a Message</span>
+              <h2 className="mt-2 text-2xl font-extrabold mb-7" style={{ color: '#1c1917' }}>
                 Enquiry Form
               </h2>
 
@@ -115,7 +115,7 @@ export default function ContactUs() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-1.5">
+                      <label className="block text-xs font-semibold text-stone-600 uppercase tracking-wide mb-1.5">
                         Full Name <span className="text-red-500">*</span>
                       </label>
                       <input
@@ -129,7 +129,7 @@ export default function ContactUs() {
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-1.5">
+                      <label className="block text-xs font-semibold text-stone-600 uppercase tracking-wide mb-1.5">
                         Company
                       </label>
                       <input
@@ -145,7 +145,7 @@ export default function ContactUs() {
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-1.5">
+                      <label className="block text-xs font-semibold text-stone-600 uppercase tracking-wide mb-1.5">
                         Email Address <span className="text-red-500">*</span>
                       </label>
                       <input
@@ -159,7 +159,7 @@ export default function ContactUs() {
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-1.5">
+                      <label className="block text-xs font-semibold text-stone-600 uppercase tracking-wide mb-1.5">
                         Phone Number
                       </label>
                       <input
@@ -174,7 +174,7 @@ export default function ContactUs() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-1.5">
+                    <label className="block text-xs font-semibold text-stone-600 uppercase tracking-wide mb-1.5">
                       Service Required
                     </label>
                     <select
@@ -194,7 +194,7 @@ export default function ContactUs() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-1.5">
+                    <label className="block text-xs font-semibold text-stone-600 uppercase tracking-wide mb-1.5">
                       Message <span className="text-red-500">*</span>
                     </label>
                     <textarea
@@ -218,15 +218,15 @@ export default function ContactUs() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="w-full py-4 bg-blue-600 hover:bg-blue-500 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold rounded-xl transition-colors shadow-lg shadow-blue-600/30 text-sm"
+                    className="w-full py-4 bg-stone-900 hover:bg-stone-700 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold rounded-xl transition-colors shadow-lg shadow-stone-900/20 text-sm"
                   >
                     {submitting ? 'Sending…' : 'Send Enquiry'}
                   </button>
 
-                  <p className="text-xs text-slate-400 text-center">
-                    ⚠ To activate the form, replace <code className="bg-slate-100 px-1 rounded">YOUR_FORMSPREE_ID</code> in <code className="bg-slate-100 px-1 rounded">ContactUs.jsx</code> with your Formspree form ID.
+                  <p className="text-xs text-stone-400 text-center">
+                    ⚠ To activate the form, replace <code className="bg-stone-100 px-1 rounded">YOUR_FORMSPREE_ID</code> in <code className="bg-stone-100 px-1 rounded">ContactUs.jsx</code> with your Formspree form ID.
                     Sign up free at{' '}
-                    <a href="https://formspree.io" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline">formspree.io</a>.
+                    <a href="https://formspree.io" target="_blank" rel="noopener noreferrer" className="text-stone-900 hover:underline">formspree.io</a>.
                   </p>
                 </form>
               )}
@@ -235,33 +235,33 @@ export default function ContactUs() {
             {/* ── Contact info sidebar ── */}
             <div className="lg:col-span-2 space-y-6">
               {/* Office info */}
-              <div className="bg-blue-50 rounded-2xl p-7 border border-blue-100">
-                <h3 className="font-extrabold text-sm mb-5" style={{ color: '#0B2665' }}>Our Office</h3>
+              <div className="bg-stone-100 rounded-2xl p-7 border border-stone-200">
+                <h3 className="font-extrabold text-sm mb-5" style={{ color: '#1c1917' }}>Our Office</h3>
                 <ul className="space-y-4 text-sm">
                   <li className="flex gap-3">
-                    <MapPinIcon className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
-                    <span className="text-slate-600 leading-relaxed whitespace-pre-line">
+                    <MapPinIcon className="w-5 h-5 text-stone-700 flex-shrink-0 mt-0.5" />
+                    <span className="text-stone-600 leading-relaxed whitespace-pre-line">
                       {contact.address}
                     </span>
                   </li>
                   <li className="flex gap-3">
-                    <ClockIcon className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
-                    <div className="text-slate-600">
-                      <p className="font-medium text-slate-800">Office Hours</p>
+                    <ClockIcon className="w-5 h-5 text-stone-700 flex-shrink-0 mt-0.5" />
+                    <div className="text-stone-600">
+                      <p className="font-medium text-stone-800">Office Hours</p>
                       <p className="whitespace-pre-line">{contact.officeHours}</p>
-                      <p className="mt-1 font-medium text-slate-800">Warehouse Hours</p>
+                      <p className="mt-1 font-medium text-stone-800">Warehouse Hours</p>
                       <p className="whitespace-pre-line">{contact.warehouseHours}</p>
                     </div>
                   </li>
                   <li className="flex gap-3">
-                    <EnvelopeIcon className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
-                    <a href={`mailto:${contact.email}`} className="text-blue-600 hover:underline break-all text-sm">
+                    <EnvelopeIcon className="w-5 h-5 text-stone-700 flex-shrink-0 mt-0.5" />
+                    <a href={`mailto:${contact.email}`} className="text-stone-900 hover:underline break-all text-sm">
                       {contact.email}
                     </a>
                   </li>
                   <li className="flex gap-3">
-                    <PhoneIcon className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
-                    <a href={`tel:${contact.phoneHref}`} className="text-blue-600 hover:underline text-sm">
+                    <PhoneIcon className="w-5 h-5 text-stone-700 flex-shrink-0 mt-0.5" />
+                    <a href={`tel:${contact.phoneHref}`} className="text-stone-900 hover:underline text-sm">
                       {contact.phone}{contact.phoneLabel ? ` (${contact.phoneLabel})` : ''}
                     </a>
                   </li>
@@ -289,29 +289,29 @@ export default function ContactUs() {
           {/* ── Staff Directory ── */}
           <div className="mt-20">
             <div className="text-center mb-12">
-              <span className="text-blue-600 font-semibold text-sm uppercase tracking-widest">Our Team</span>
-              <h2 className="mt-3 text-2xl font-extrabold" style={{ color: '#0B2665' }}>
+              <span className="text-stone-500 font-semibold text-sm uppercase tracking-widest">Our Team</span>
+              <h2 className="mt-3 text-2xl font-extrabold" style={{ color: '#1c1917' }}>
                 Contact Directory
               </h2>
-              <p className="mt-2 text-slate-500 text-sm">
+              <p className="mt-2 text-stone-500 text-sm">
                 Reach the right person directly for faster assistance.
               </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
               {directory.map((dept) => (
-                <div key={dept.id || dept.dept} className="bg-blue-50 rounded-2xl border border-blue-100 overflow-hidden">
-                  <div className="px-5 py-3 border-b border-blue-200" style={{ backgroundColor: '#0B2665' }}>
+                <div key={dept.id || dept.dept} className="bg-stone-100 rounded-2xl border border-stone-200 overflow-hidden">
+                  <div className="px-5 py-3 border-b border-stone-200" style={{ backgroundColor: '#1c1917' }}>
                     <h3 className="text-white text-xs font-semibold uppercase tracking-widest">{dept.dept}</h3>
                   </div>
-                  <div className="divide-y divide-blue-100">
+                  <div className="divide-y divide-stone-200">
                     {dept.people.map((p) => (
                       <div key={p.id || p.name} className="px-5 py-4">
-                        <p className="font-bold text-sm mb-2" style={{ color: '#0B2665' }}>{p.name}</p>
-                        <div className="space-y-1.5 text-xs text-slate-600">
+                        <p className="font-bold text-sm mb-2" style={{ color: '#1c1917' }}>{p.name}</p>
+                        <div className="space-y-1.5 text-xs text-stone-600">
                           {p.phone && p.phone !== '—' && (
                             <div className="flex items-center gap-2">
-                              <PhoneIcon className="w-3.5 h-3.5 text-blue-500 flex-shrink-0" />
-                              <a href={`tel:+6${p.phone.replace(/[-\s]/g, '')}`} className="hover:text-blue-600 transition-colors">
+                              <PhoneIcon className="w-3.5 h-3.5 text-stone-700 flex-shrink-0" />
+                              <a href={`tel:+6${p.phone.replace(/[-\s]/g, '')}`} className="hover:text-stone-900 transition-colors">
                                 {p.phone}
                               </a>
                               {p.wa && (
@@ -328,8 +328,8 @@ export default function ContactUs() {
                           )}
                           {p.email && (
                             <div className="flex items-center gap-2">
-                              <EnvelopeIcon className="w-3.5 h-3.5 text-blue-500 flex-shrink-0" />
-                              <a href={`mailto:${p.email}`} className="hover:text-blue-600 transition-colors break-all">
+                              <EnvelopeIcon className="w-3.5 h-3.5 text-stone-700 flex-shrink-0" />
+                              <a href={`mailto:${p.email}`} className="hover:text-stone-900 transition-colors break-all">
                                 {p.email}
                               </a>
                             </div>

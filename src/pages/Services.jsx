@@ -24,7 +24,7 @@ const SERVICES = [
       'LCL & FCL from China to East Malaysia',
     ],
     badge: 'Most Popular',
-    badgeColor: 'bg-blue-600',
+    badgeColor: 'bg-stone-900',
   },
   {
     icon: PaperAirplaneIcon,
@@ -38,7 +38,7 @@ const SERVICES = [
       'West to East Malaysia Air Freight',
     ],
     badge: 'Express',
-    badgeColor: 'bg-sky-600',
+    badgeColor: 'bg-stone-700',
   },
   {
     icon: BuildingStorefrontIcon,
@@ -53,7 +53,7 @@ const SERVICES = [
       'Supply Chain Management',
     ],
     badge: 'Full-Service',
-    badgeColor: 'bg-indigo-600',
+    badgeColor: 'bg-stone-800',
   },
 ]
 
@@ -69,13 +69,13 @@ export default function Services() {
       <section className="bg-white py-20 md:py-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-14">
-            <span className="text-blue-600 font-semibold text-sm uppercase tracking-widest">
+            <span className="text-stone-500 font-semibold text-sm uppercase tracking-widest">
               Sea · Air · Warehouse
             </span>
-            <h2 className="mt-3 text-3xl font-extrabold" style={{ color: '#0B2665' }}>
+            <h2 className="mt-3 text-3xl font-extrabold" style={{ color: '#1c1917' }}>
               Three Core Service Areas
             </h2>
-            <p className="mt-3 text-slate-500 max-w-xl mx-auto text-sm md:text-base">
+            <p className="mt-3 text-stone-500 max-w-xl mx-auto text-sm md:text-base">
               With expertise built since 2017, we specialise in connecting West Malaysia to Sabah and Sarawak
               with precision and reliability.
             </p>
@@ -85,7 +85,7 @@ export default function Services() {
             {SERVICES.map((s) => (
               <div
                 key={s.name}
-                className="bg-white border border-slate-100 rounded-2xl overflow-hidden hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 group flex flex-col"
+                className="bg-white border border-stone-100 rounded-2xl overflow-hidden hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 group flex flex-col"
               >
                 {/* Card image header */}
                 <div className="relative h-48 overflow-hidden">
@@ -95,7 +95,7 @@ export default function Services() {
                     aria-hidden="true"
                     className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-blue-950/55" />
+                  <div className="absolute inset-0 bg-stone-950/55" />
                   <div className="absolute inset-0 p-6 flex items-start justify-between">
                     <div className="w-14 h-14 bg-white/15 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
                       <s.icon className="w-7 h-7 text-white" />
@@ -108,16 +108,16 @@ export default function Services() {
 
                 {/* Card body */}
                 <div className="p-8 pb-0">
-                  <h3 className="text-xl font-extrabold mb-2" style={{ color: '#0B2665' }}>{s.name}</h3>
-                  <p className="text-slate-500 text-sm mb-5">{s.desc}</p>
+                  <h3 className="text-xl font-extrabold mb-2" style={{ color: '#1c1917' }}>{s.name}</h3>
+                  <p className="text-stone-500 text-sm mb-5">{s.desc}</p>
                 </div>
 
                 {/* Service list */}
                 <div className="px-8 pb-6 flex-1">
                   <ul className="space-y-2.5">
                     {s.points.map((p) => (
-                      <li key={p} className="flex items-start gap-2.5 text-sm text-slate-600">
-                        <CheckCircleIcon className="w-4 h-4 text-blue-500 flex-shrink-0 mt-0.5" />
+                      <li key={p} className="flex items-start gap-2.5 text-sm text-stone-600">
+                        <CheckCircleIcon className="w-4 h-4 text-stone-700 flex-shrink-0 mt-0.5" />
                         {p}
                       </li>
                     ))}
@@ -128,7 +128,7 @@ export default function Services() {
                 <div className="px-8 pb-8">
                   <Link
                     to={s.href}
-                    className="flex items-center justify-center gap-2 w-full py-3 rounded-xl border-2 border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white font-semibold text-sm transition-all duration-200"
+                    className="flex items-center justify-center gap-2 w-full py-3 rounded-xl border-2 border-stone-900 text-stone-900 hover:bg-stone-900 hover:text-white font-semibold text-sm transition-all duration-200"
                   >
                     Learn More <ArrowRightIcon className="w-4 h-4" />
                   </Link>
@@ -140,17 +140,17 @@ export default function Services() {
       </section>
 
       {/* Why us */}
-      <section className="bg-blue-50 py-16 md:py-20">
+      <section className="bg-stone-100 py-16 md:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-2xl md:text-3xl font-extrabold mb-4" style={{ color: '#0B2665' }}>
+          <h2 className="text-2xl md:text-3xl font-extrabold mb-4" style={{ color: '#1c1917' }}>
             Not Sure Which Service You Need?
           </h2>
-          <p className="text-slate-500 text-sm max-w-xl mx-auto mb-8">
+          <p className="text-stone-500 text-sm max-w-xl mx-auto mb-8">
             Our team is happy to assess your requirements and recommend the most cost-effective solution.
           </p>
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold px-7 py-3.5 rounded-full transition-all shadow-lg shadow-blue-600/30"
+            className="inline-flex items-center gap-2 bg-stone-900 hover:bg-stone-700 text-white font-semibold px-7 py-3.5 rounded-full transition-all shadow-lg shadow-stone-900/20"
           >
             Speak to an Expert <ArrowRightIcon className="w-4 h-4" />
           </Link>

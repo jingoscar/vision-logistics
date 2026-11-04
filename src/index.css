@@ -9,7 +9,7 @@ body {
   font-family: 'Poppins', system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  color: #0f172a;
+  color: #1c1917;
 }
 
 #root {
@@ -27,3 +27,41 @@ body {
 .animate-fade-up-d1 { animation: fadeInUp 0.6s 0.15s ease-out both; }
 .animate-fade-up-d2 { animation: fadeInUp 0.6s 0.30s ease-out both; }
 .animate-fade-up-d3 { animation: fadeInUp 0.6s 0.45s ease-out both; }
+
+@keyframes logoShine {
+  from { transform: translateX(-150%) skewX(-20deg); }
+  to   { transform: translateX(350%) skewX(-20deg); }
+}
+
+.logo-badge {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background-color: #042a5c;
+  background-image: url('/vt-logo.jpeg');
+  background-repeat: no-repeat;
+  background-size: 263% auto;
+  background-position: 46.9% 48.1%;
+  transition: box-shadow 0.3s ease;
+}
+
+.logo-badge::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+  transform: translateX(-150%) skewX(-20deg);
+}
+
+a:hover > .logo-badge {
+  box-shadow: 0 0 12px rgba(59,130,246,0.3);
+}
+
+a:hover > .logo-badge::after {
+  animation: logoShine 0.9s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-badge::after { animation: none !important; }
+}

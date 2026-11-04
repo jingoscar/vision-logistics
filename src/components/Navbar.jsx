@@ -59,14 +59,13 @@ export default function Navbar() {
 
           {/* ── Logo ── */}
           <Link to="/" className="flex items-center gap-3 flex-shrink-0">
-            <img
-              src="/logo.png"
-              alt="Vision Total Logistics"
-              className="h-9 w-auto object-contain"
-              onError={(e) => { e.currentTarget.style.display = 'none' }}
+            <div
+              role="img"
+              aria-label="Vision Total Logistics"
+              className="logo-badge h-10 w-[170px] flex-shrink-0"
             />
-            <div className="leading-tight">
-              <p className="text-white font-extrabold text-sm tracking-wide">VISION TOTAL</p>
+            <div className="leading-tight hidden sm:block">
+              <p className="text-white font-extrabold text-sm tracking-wide">TOTAL</p>
               <p className="text-blue-300 text-[10px] font-semibold tracking-[0.22em] uppercase">Logistics</p>
             </div>
           </Link>

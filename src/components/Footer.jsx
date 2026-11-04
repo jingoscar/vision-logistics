@@ -25,17 +25,17 @@ export default function Footer() {
   const { contact } = useContact()
 
   return (
-    <footer style={{ backgroundColor: '#061230' }}>
+    <footer style={{ backgroundColor: '#0c0a09' }}>
       {/* ── CTA strip ── */}
-      <div className="border-b border-white/10" style={{ backgroundColor: '#0B2665' }}>
+      <div className="border-b border-white/10" style={{ backgroundColor: '#1c1917' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
             <h3 className="text-white font-bold text-lg">Have a Shipment to Move?</h3>
-            <p className="text-blue-200 text-sm mt-1">Get in touch with our logistics experts today.</p>
+            <p className="text-stone-300 text-sm mt-1">Get in touch with our logistics experts today.</p>
           </div>
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold px-6 py-3 rounded-full transition-colors shadow-lg shadow-blue-900/50 whitespace-nowrap"
+            className="inline-flex items-center gap-2 bg-white hover:bg-stone-200 text-stone-900 font-semibold px-6 py-3 rounded-full transition-colors shadow-lg shadow-black/30 whitespace-nowrap"
           >
             <PhoneIcon className="w-4 h-4" />
             Contact Us Now
@@ -58,10 +58,10 @@ export default function Footer() {
               />
               <div className="leading-tight">
                 <p className="text-white font-extrabold text-sm tracking-wide">VISION TOTAL</p>
-                <p className="text-blue-300 text-[10px] font-semibold tracking-[0.22em] uppercase">Logistics</p>
+                <p className="text-stone-400 text-[10px] font-semibold tracking-[0.22em] uppercase">Logistics</p>
               </div>
             </Link>
-            <p className="text-slate-400 text-sm leading-relaxed mb-5">
+            <p className="text-stone-400 text-sm leading-relaxed mb-5">
               Your reliable total logistics solution provider, connecting West Malaysia to East Malaysia since 2017.
             </p>
             {/* Social icons */}
@@ -71,7 +71,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
-                className="w-9 h-9 rounded-full bg-white/10 hover:bg-blue-600 flex items-center justify-center transition-colors"
+                className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/25 flex items-center justify-center transition-colors"
               >
                 <svg className="w-4 h-4 text-white fill-current" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878V14.89h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
@@ -97,7 +97,7 @@ export default function Footer() {
             <ul className="space-y-2.5">
               {NAV.company.map(item => (
                 <li key={item.name}>
-                  <Link to={item.href} className="text-slate-400 hover:text-white text-sm transition-colors">
+                  <Link to={item.href} className="text-stone-400 hover:text-white text-sm transition-colors">
                     {item.name}
                   </Link>
                 </li>
@@ -111,7 +111,7 @@ export default function Footer() {
             <ul className="space-y-2.5 mb-6">
               {NAV.services.map(item => (
                 <li key={item.name}>
-                  <Link to={item.href} className="text-slate-400 hover:text-white text-sm transition-colors">
+                  <Link to={item.href} className="text-stone-400 hover:text-white text-sm transition-colors">
                     {item.name}
                   </Link>
                 </li>
@@ -121,7 +121,7 @@ export default function Footer() {
             <ul className="space-y-2.5">
               {NAV.resources.map(item => (
                 <li key={item.name}>
-                  <Link to={item.href} className="text-slate-400 hover:text-white text-sm transition-colors">
+                  <Link to={item.href} className="text-stone-400 hover:text-white text-sm transition-colors">
                     {item.name}
                   </Link>
                 </li>
@@ -134,22 +134,22 @@ export default function Footer() {
             <h4 className="text-white font-semibold text-sm uppercase tracking-wider mb-4">Contact</h4>
             <ul className="space-y-4">
               <li className="flex gap-3">
-                <MapPinIcon className="w-4 h-4 text-blue-400 flex-shrink-0 mt-0.5" />
-                <span className="text-slate-400 text-sm leading-relaxed whitespace-pre-line">
+                <MapPinIcon className="w-4 h-4 text-stone-500 flex-shrink-0 mt-0.5" />
+                <span className="text-stone-400 text-sm leading-relaxed whitespace-pre-line">
                   {contact.address}
                 </span>
               </li>
               <li className="flex gap-3">
-                <PhoneIcon className="w-4 h-4 text-blue-400 flex-shrink-0 mt-0.5" />
-                <a href={`tel:${contact.phoneHref}`} className="text-slate-400 hover:text-white text-sm transition-colors">
+                <PhoneIcon className="w-4 h-4 text-stone-500 flex-shrink-0 mt-0.5" />
+                <a href={`tel:${contact.phoneHref}`} className="text-stone-400 hover:text-white text-sm transition-colors">
                   {contact.phone}{contact.phoneLabel ? ` (${contact.phoneLabel})` : ''}
                 </a>
               </li>
               <li className="flex gap-3">
-                <EnvelopeIcon className="w-4 h-4 text-blue-400 flex-shrink-0 mt-0.5" />
+                <EnvelopeIcon className="w-4 h-4 text-stone-500 flex-shrink-0 mt-0.5" />
                 <a
                   href={`mailto:${contact.email}`}
-                  className="text-slate-400 hover:text-white text-sm transition-colors break-all"
+                  className="text-stone-400 hover:text-white text-sm transition-colors break-all"
                 >
                   {contact.email}
                 </a>
@@ -163,10 +163,10 @@ export default function Footer() {
       {/* ── Bottom bar ── */}
       <div className="border-t border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-slate-500 text-sm">
+          <p className="text-stone-500 text-sm">
             © {new Date().getFullYear()} Vision Total Logistics Sdn Bhd. All rights reserved.
           </p>
-          <p className="text-slate-600 text-xs">
+          <p className="text-stone-600 text-xs">
             Reg. No. (Malaysia) · 41200 Klang, Selangor
           </p>
         </div>

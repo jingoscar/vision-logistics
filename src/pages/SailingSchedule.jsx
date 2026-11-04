@@ -30,22 +30,22 @@ export default function SailingSchedule() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
           {/* Notice banner */}
-          <div className="flex items-start gap-3 bg-blue-50 border border-blue-200 rounded-2xl p-5 mb-12">
-            <InformationCircleIcon className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
-            <div className="text-sm text-slate-600">
-              <span className="font-semibold text-slate-800">Note: </span>
+          <div className="flex items-start gap-3 bg-stone-100 border border-stone-200 rounded-2xl p-5 mb-12">
+            <InformationCircleIcon className="w-5 h-5 text-stone-700 flex-shrink-0 mt-0.5" />
+            <div className="text-sm text-stone-600">
+              <span className="font-semibold text-stone-800">Note: </span>
               Schedules are updated regularly. Contact our operations team if you need the most up-to-date information
               or a custom schedule not listed below.{' '}
-              <Link to="/contact" className="text-blue-600 hover:underline font-medium">Contact us →</Link>
+              <Link to="/contact" className="text-stone-900 hover:underline font-medium">Contact us →</Link>
             </div>
           </div>
 
           <div className="text-center mb-12">
-            <span className="text-blue-600 font-semibold text-sm uppercase tracking-widest">Preview &amp; Download</span>
-            <h2 className="mt-3 text-3xl font-extrabold" style={{ color: '#0B2665' }}>
+            <span className="text-stone-500 font-semibold text-sm uppercase tracking-widest">Preview &amp; Download</span>
+            <h2 className="mt-3 text-3xl font-extrabold" style={{ color: '#1c1917' }}>
               Available Schedule Types
             </h2>
-            <p className="mt-3 text-slate-500 text-sm">
+            <p className="mt-3 text-stone-500 text-sm">
               Click any schedule to open a full preview before you download.
             </p>
           </div>
@@ -59,17 +59,17 @@ export default function SailingSchedule() {
       </section>
 
       {/* CTA */}
-      <section className="bg-blue-50 py-14">
+      <section className="bg-stone-100 py-14">
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <h2 className="text-2xl font-extrabold mb-3" style={{ color: '#0B2665' }}>
+          <h2 className="text-2xl font-extrabold mb-3" style={{ color: '#1c1917' }}>
             Need a Custom Booking?
           </h2>
-          <p className="text-slate-500 text-sm mb-7">
+          <p className="text-stone-500 text-sm mb-7">
             Reach out to our team for space availability and booking confirmation.
           </p>
           <Link
             to="/contact"
-            className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-semibold px-7 py-3.5 rounded-full transition-all shadow-lg shadow-blue-600/30"
+            className="inline-flex items-center gap-2 bg-stone-900 hover:bg-stone-700 text-white font-semibold px-7 py-3.5 rounded-full transition-all shadow-lg shadow-stone-900/20"
           >
             Contact Us <ArrowRightIcon className="w-4 h-4" />
           </Link>
@@ -107,14 +107,14 @@ function ScheduleCard({ schedule: s, onPreview }) {
       onClick={openPreview}
       onKeyDown={onKeyDown}
       aria-label={`Preview ${s.title}`}
-      className="group cursor-pointer bg-white border border-slate-100 rounded-2xl overflow-hidden hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 flex flex-col"
+      className="group cursor-pointer bg-white border border-stone-100 rounded-2xl overflow-hidden hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-stone-400 focus-visible:ring-offset-2 flex flex-col"
     >
       {/* Thumbnail */}
-      <div className="relative h-52 bg-slate-100 overflow-hidden">
+      <div className="relative h-52 bg-stone-100 overflow-hidden">
         {thumbError || !cover ? (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-slate-300">
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-stone-300">
             <PhotoIcon className="w-10 h-10" />
-            <span className="text-xs text-slate-400">Preview not available yet</span>
+            <span className="text-xs text-stone-400">Preview not available yet</span>
           </div>
         ) : (
           <img
@@ -135,7 +135,7 @@ function ScheduleCard({ schedule: s, onPreview }) {
 
         {/* Multi-image badge */}
         {count > 1 && (
-          <span className="absolute bottom-3 left-3 inline-flex items-center gap-1 text-[11px] font-semibold text-white bg-slate-900/70 backdrop-blur px-2.5 py-1 rounded-full">
+          <span className="absolute bottom-3 left-3 inline-flex items-center gap-1 text-[11px] font-semibold text-white bg-stone-900/70 backdrop-blur px-2.5 py-1 rounded-full">
             <Square2StackIcon className="w-3.5 h-3.5" /> {count} images
           </span>
         )}
@@ -147,15 +147,15 @@ function ScheduleCard({ schedule: s, onPreview }) {
             onClick={downloadAll}
             title={count > 1 ? `Download all ${count} images` : 'Download schedule'}
             aria-label={`Download ${s.title}`}
-            className="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 backdrop-blur text-slate-700 hover:bg-blue-600 hover:text-white flex items-center justify-center shadow-sm transition-colors"
+            className="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 backdrop-blur text-stone-700 hover:bg-stone-900 hover:text-white flex items-center justify-center shadow-sm transition-colors"
           >
             <ArrowDownTrayIcon className="w-4 h-4" />
           </button>
         )}
 
         {/* Hover overlay hint */}
-        <div className="absolute inset-0 bg-slate-900/0 group-hover:bg-slate-900/35 transition-colors duration-300 flex items-center justify-center">
-          <span className="flex items-center gap-2 text-white font-semibold text-sm px-4 py-2 rounded-full bg-blue-600/90 opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all duration-300">
+        <div className="absolute inset-0 bg-stone-900/0 group-hover:bg-stone-900/35 transition-colors duration-300 flex items-center justify-center">
+          <span className="flex items-center gap-2 text-white font-semibold text-sm px-4 py-2 rounded-full bg-stone-900/90 opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all duration-300">
             <EyeIcon className="w-4 h-4" /> Preview
           </span>
         </div>
@@ -163,17 +163,17 @@ function ScheduleCard({ schedule: s, onPreview }) {
 
       {/* Body */}
       <div className="p-6 flex flex-col flex-1">
-        <h3 className="font-extrabold text-base mb-2" style={{ color: '#0B2665' }}>{s.title}</h3>
-        <p className="text-slate-500 text-sm leading-relaxed mb-5 flex-1">{s.desc}</p>
+        <h3 className="font-extrabold text-base mb-2" style={{ color: '#1c1917' }}>{s.title}</h3>
+        <p className="text-stone-500 text-sm leading-relaxed mb-5 flex-1">{s.desc}</p>
         <div className="flex items-center justify-between">
-          <span className="inline-flex items-center gap-1.5 text-blue-600 font-semibold text-sm">
+          <span className="inline-flex items-center gap-1.5 text-stone-900 font-semibold text-sm">
             <EyeIcon className="w-4 h-4" /> Click to preview
           </span>
           {count > 0 && (
             <button
               type="button"
               onClick={downloadAll}
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-500 hover:text-blue-600 transition-colors"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-stone-500 hover:text-stone-900 transition-colors"
             >
               <DocumentArrowDownIcon className="w-4 h-4" /> {count > 1 ? `Download all (${count})` : 'Download'}
             </button>
