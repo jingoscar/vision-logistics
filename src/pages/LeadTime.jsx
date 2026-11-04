@@ -3,21 +3,21 @@ import PageHero from '../components/PageHero'
 import { InformationCircleIcon, ArrowRightIcon } from '@heroicons/react/24/outline'
 
 const SEA_LCL = [
-  { origin: 'Port Klang',  dest: 'Kota Kinabalu (Sabah)',  transit: '3 – 5',  cutoff: 'Monday/Friday' },
-  { origin: 'Port Klang',  dest: 'Sandakan (Sabah)',       transit: '4 – 6',  cutoff: 'Monday/Friday' },
-  { origin: 'Port Klang',  dest: 'Tawau (Sabah)',          transit: '5 – 7',  cutoff: 'Monday'        },
-  { origin: 'Port Klang',  dest: 'Kuching (Sarawak)',      transit: '3 – 5',  cutoff: 'Tuesday/Friday' },
-  { origin: 'Port Klang',  dest: 'Sibu (Sarawak)',         transit: '4 – 6',  cutoff: 'Tuesday'       },
-  { origin: 'Port Klang',  dest: 'Miri (Sarawak)',         transit: '5 – 7',  cutoff: 'Tuesday'       },
-  { origin: 'Port Klang',  dest: 'Bintulu (Sarawak)',      transit: '4 – 6',  cutoff: 'Tuesday'       },
+  { origin: 'Port Klang', dest: 'Kota Kinabalu (Sabah)', transit: '3 – 5', cutoff: 'Monday/Friday' },
+  { origin: 'Port Klang', dest: 'Sandakan (Sabah)', transit: '4 – 6', cutoff: 'Monday/Friday' },
+  { origin: 'Port Klang', dest: 'Tawau (Sabah)', transit: '5 – 7', cutoff: 'Monday' },
+  { origin: 'Port Klang', dest: 'Kuching (Sarawak)', transit: '3 – 5', cutoff: 'Tuesday/Friday' },
+  { origin: 'Port Klang', dest: 'Sibu (Sarawak)', transit: '4 – 6', cutoff: 'Tuesday' },
+  { origin: 'Port Klang', dest: 'Miri (Sarawak)', transit: '5 – 7', cutoff: 'Tuesday' },
+  { origin: 'Port Klang', dest: 'Bintulu (Sarawak)', transit: '4 – 6', cutoff: 'Tuesday' },
 ]
 
 const AIR = [
-  { origin: 'KL (KLIA/Subang)', dest: 'Kota Kinabalu (BKI)',  transit: '1 – 2' },
-  { origin: 'KL (KLIA/Subang)', dest: 'Kuching (KCH)',         transit: '1 – 2' },
-  { origin: 'KL (KLIA/Subang)', dest: 'Miri (MYY)',            transit: '1 – 2' },
-  { origin: 'KL (KLIA/Subang)', dest: 'Sibu (SBW)',            transit: '1 – 2' },
-  { origin: 'KL (KLIA/Subang)', dest: 'Sandakan (SDK)',        transit: '1 – 3' },
+  { origin: 'KL (KLIA/Subang)', dest: 'Kota Kinabalu (BKI)', transit: '1 – 2' },
+  { origin: 'KL (KLIA/Subang)', dest: 'Kuching (KCH)', transit: '1 – 2' },
+  { origin: 'KL (KLIA/Subang)', dest: 'Miri (MYY)', transit: '1 – 2' },
+  { origin: 'KL (KLIA/Subang)', dest: 'Sibu (SBW)', transit: '1 – 2' },
+  { origin: 'KL (KLIA/Subang)', dest: 'Sandakan (SDK)', transit: '1 – 3' },
 ]
 
 function Table({ headers, rows, colCount }) {

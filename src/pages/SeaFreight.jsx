@@ -12,10 +12,10 @@ const SERVICES = [
 ]
 
 const FEATURES = [
-  { title: 'LCL Consolidation',   desc: 'Share container space with other shippers and only pay for what you use — ideal for smaller shipments.' },
-  { title: 'FCL Shipments',       desc: 'Exclusive container use for larger volumes, offering better security and faster turnaround.' },
+  { title: 'LCL Consolidation', desc: 'Share container space with other shippers and only pay for what you use — ideal for smaller shipments.' },
+  { title: 'FCL Shipments', desc: 'Exclusive container use for larger volumes, offering better security and faster turnaround.' },
   { title: 'Reefer (Cold Chain)', desc: 'Temperature-controlled containers for frozen, chilled, or ambient-sensitive cargo.' },
-  { title: 'China Sourcing',      desc: 'Direct LCL & FCL routes from China to East Malaysia, handling all customs and documentation.' },
+  { title: 'China Sourcing', desc: 'Direct LCL & FCL routes from China to East Malaysia, handling all customs and documentation.' },
 ]
 
 export default function SeaFreight() {

@@ -9,9 +9,9 @@ const SERVICES = [
 ]
 
 const ADVANTAGES = [
-  { icon: ClockIcon,      title: 'Fastest Delivery',    desc: 'Air freight delivers your cargo in 1–3 days, ideal for urgent or time-sensitive shipments.' },
-  { icon: ShieldCheckIcon,title: 'Fully Insured',       desc: 'All air shipments are comprehensively insured against loss, damage, or delay.' },
-  { icon: TruckIcon,      title: 'Door to Door',        desc: 'We handle pick-up, airline booking, customs clearance, and last-mile delivery to your door.' },
+  { icon: ClockIcon, title: 'Fastest Delivery', desc: 'Air freight delivers your cargo in 1–3 days, ideal for urgent or time-sensitive shipments.' },
+  { icon: ShieldCheckIcon, title: 'Fully Insured', desc: 'All air shipments are comprehensively insured against loss, damage, or delay.' },
+  { icon: TruckIcon, title: 'Door to Door', desc: 'We handle pick-up, airline booking, customs clearance, and last-mile delivery to your door.' },
 ]
 
 export default function AirFreight() {

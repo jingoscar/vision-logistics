@@ -41,9 +41,9 @@ const FEATURES = [
 ]
 
 const WAREHOUSE_INFO = [
-  { label: 'Location',        value: 'No.15, Jalan Permata 9A/KS 09, Taman Perindustrian Air Hitam, 41200 Klang, Selangor' },
+  { label: 'Location', value: 'No.15, Jalan Permata 9A/KS 09, Taman Perindustrian Air Hitam, 41200 Klang, Selangor' },
   { label: 'Warehouse Hours', value: '8:30am – 5:30pm (Mon – Fri) / 8:30am – 1:00pm (Sat)' },
-  { label: 'Office Hours',    value: '8:00am – 5:00pm (Monday – Friday)' },
+  { label: 'Office Hours', value: '8:00am – 5:00pm (Monday – Friday)' },
 ]
 
 export default function Warehousing() {
