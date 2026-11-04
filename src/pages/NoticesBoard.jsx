@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom'
+import { useState } from 'react'
 import PageHero from '../components/PageHero'
+import FilterTabs from '../components/FilterTabs'
 import { useNotices } from '../hooks/useContent'
 import { ArrowRightIcon, MegaphoneIcon, CalendarDaysIcon } from '@heroicons/react/24/outline'
 
@@ -9,6 +11,9 @@ function formatDate(dateStr) {
 
 export default function NoticesBoard() {
   const { notices: NOTICES } = useNotices()
+  const [filter, setFilter] = useState('All')
+  const categories = [...new Set(NOTICES.map((n) => n.category).filter(Boolean))]
+  const visible = filter === 'All' ? NOTICES : NOTICES.filter((n) => n.category === filter)
 
   return (
     <>
@@ -28,8 +33,12 @@ export default function NoticesBoard() {
             </h2>
           </div>
 
+          {categories.length > 1 && (
+            <FilterTabs options={['All', ...categories]} value={filter} onChange={setFilter} />
+          )}
+
           <div className="space-y-6">
-            {NOTICES.map((n) => (
+            {visible.map((n) => (
               <article
                 key={n.id}
                 className={`relative bg-white rounded-2xl border p-7 hover:shadow-xl transition-shadow duration-300 ${n.urgent ? 'border-red-200 bg-red-50/30' : 'border-stone-100'

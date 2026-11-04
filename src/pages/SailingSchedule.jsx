@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useState } from 'react'
 import { useSchedules } from '../hooks/useContent'
 import SchedulePreviewModal from '../components/SchedulePreviewModal'
+import FilterTabs from '../components/FilterTabs'
 import { downloadScheduleImages } from '../lib/scheduleDownload'
 import {
   DocumentArrowDownIcon,
@@ -17,6 +18,9 @@ import {
 export default function SailingSchedule() {
   const { schedules: SCHEDULES } = useSchedules()
   const [preview, setPreview] = useState(null)
+  const [filter, setFilter] = useState('All')
+  const tags = [...new Set(SCHEDULES.map((s) => s.tag).filter(Boolean))]
+  const visible = filter === 'All' ? SCHEDULES : SCHEDULES.filter((s) => s.tag === filter)
 
   return (
     <>
@@ -50,8 +54,12 @@ export default function SailingSchedule() {
             </p>
           </div>
 
+          {tags.length > 1 && (
+            <FilterTabs options={['All', ...tags]} value={filter} onChange={setFilter} />
+          )}
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
-            {SCHEDULES.map((s) => (
+            {visible.map((s) => (
               <ScheduleCard key={s.id ?? s.title} schedule={s} onPreview={() => setPreview(s)} />
             ))}
           </div>

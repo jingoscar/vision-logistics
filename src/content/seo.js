@@ -7,6 +7,8 @@
  * the <RouteSeo /> component.
  */
 
+import { EXTRA_SERVICES } from './services'
+
 export const SITE = {
   name: 'Vision Total Logistics',
   url: 'https://visiongroup.com.my',
@@ -48,6 +50,12 @@ export const PAGES = {
     description:
       'Secure warehousing, storage and distribution in Klang, Selangor — ambient and temperature-controlled space with inventory handling by Vision Total Logistics.',
   },
+  ...Object.fromEntries(
+    EXTRA_SERVICES.map((s) => [
+      `/services/${s.slug}`,
+      { title: `${s.name} | Vision Total Logistics`, description: s.summary },
+    ]),
+  ),
   '/sailing-schedule': {
     title: 'Sailing Schedule | Vision Total Logistics',
     description:
@@ -68,6 +76,11 @@ export const PAGES = {
     description:
       'Get in touch with Vision Total Logistics for quotes and shipment enquiries. Reach our customer service, operations and sales teams by phone, email or WhatsApp.',
   },
+  '/careers': {
+    title: "Careers | We're Hiring | Vision Total Logistics",
+    description:
+      'Join Vision Total Logistics. View current job openings at our logistics team in Klang, Selangor.',
+  },
 }
 
 // Paths (and their sub-paths) that must never be indexed by search engines.
@@ -80,10 +93,10 @@ function isNoindex(pathname) {
 export function getSeoForPath(pathname) {
   const page = PAGES[pathname]
   return {
-    title: page?.title || SITE.defaultTitle,
+    title: page?.title || (isNoindex(pathname) ? SITE.defaultTitle : 'Page Not Found | Vision Total Logistics'),
     description: page?.description || SITE.description,
     canonical: SITE.url + (pathname === '/' ? '' : pathname),
     image: SITE.url + SITE.image,
-    noindex: isNoindex(pathname),
+    noindex: isNoindex(pathname) || !page,
   }
 }

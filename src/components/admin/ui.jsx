@@ -20,6 +20,15 @@ export function Card({ children, className = '' }) {
     )
 }
 
+export function SectionTitle({ children, description }) {
+    return (
+        <div className="mb-4">
+            <h2 className="text-lg font-extrabold" style={{ color: NAVY }}>{children}</h2>
+            {description && <p className="text-slate-500 text-sm mt-1">{description}</p>}
+        </div>
+    )
+}
+
 export function Label({ children, required }) {
     return (
         <label className="block text-xs font-semibold text-slate-600 uppercase tracking-wide mb-1.5">

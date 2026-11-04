@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import PageHero from '../components/PageHero'
+import { EXTRA_SERVICES } from '../content/services'
 import {
   GlobeAltIcon,
   PaperAirplaneIcon,
@@ -134,6 +135,32 @@ export default function Services() {
                   </Link>
                 </div>
               </div>
+            ))}
+          </div>
+
+          <div className="text-center mt-24 mb-12">
+            <span className="text-stone-500 font-semibold text-sm uppercase tracking-widest">More Solutions</span>
+            <h2 className="mt-3 text-3xl font-extrabold" style={{ color: '#1c1917' }}>
+              Specialised Services
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {EXTRA_SERVICES.map((s) => (
+              <Link
+                key={s.slug}
+                to={`/services/${s.slug}`}
+                className="group bg-stone-100 border border-stone-200 rounded-2xl p-7 flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+              >
+                <div className="w-12 h-12 bg-stone-200 group-hover:bg-stone-900 rounded-xl flex items-center justify-center mb-5 transition-colors duration-300">
+                  <s.icon className="w-6 h-6 text-stone-700 group-hover:text-white transition-colors duration-300" />
+                </div>
+                <h3 className="font-bold text-base mb-2" style={{ color: '#1c1917' }}>{s.name}</h3>
+                <p className="text-stone-500 text-sm leading-relaxed flex-1">{s.summary}</p>
+                <span className="inline-flex items-center gap-1.5 text-stone-900 text-sm font-semibold mt-5 group-hover:gap-3 transition-all duration-200">
+                  Learn More <ArrowRightIcon className="w-4 h-4" />
+                </span>
+              </Link>
             ))}
           </div>
         </div>

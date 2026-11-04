@@ -6,11 +6,13 @@ import {
   ChevronDownIcon,
   PhoneIcon,
 } from '@heroicons/react/24/outline'
+import { EXTRA_SERVICES } from '../content/services'
 
 const SERVICES = [
   { name: 'Sea Freight', href: '/services/sea-freight' },
   { name: 'Air Freight', href: '/services/air-freight' },
   { name: 'Warehousing', href: '/services/warehousing' },
+  ...EXTRA_SERVICES.map((s) => ({ name: s.name, href: `/services/${s.slug}` })),
 ]
 
 export default function Navbar() {
@@ -71,7 +73,7 @@ export default function Navbar() {
           </Link>
 
           {/* ── Desktop nav ── */}
-          <nav className="hidden md:flex items-center gap-0.5">
+          <nav className="hidden xl:flex items-center gap-0.5">
             <NavLink to="/" end className={linkCls}>Home</NavLink>
             <NavLink to="/about" className={linkCls}>About Us</NavLink>
 
@@ -90,7 +92,7 @@ export default function Navbar() {
                 />
               </button>
               {servicesOpen && (
-                <div className="absolute top-full left-0 w-52 z-50 pt-2">
+                <div className="absolute top-full left-0 w-60 z-50 pt-2">
                   <div className="bg-white rounded-xl shadow-2xl border border-slate-100 py-2 animate-fade-up">
                     <Link
                       to="/services"
@@ -115,6 +117,7 @@ export default function Navbar() {
             <NavLink to="/sailing-schedule" className={linkCls}>Sailing Schedule</NavLink>
             <NavLink to="/lead-time" className={linkCls}>Lead Time</NavLink>
             <NavLink to="/notices" className={linkCls}>Notices</NavLink>
+            <NavLink to="/careers" className={linkCls}>Careers</NavLink>
 
             <Link
               to="/contact"
@@ -127,7 +130,7 @@ export default function Navbar() {
 
           {/* ── Mobile hamburger ── */}
           <button
-            className="md:hidden p-2 rounded-lg text-white hover:bg-white/10 transition-colors"
+            className="xl:hidden p-2 rounded-lg text-white hover:bg-white/10 transition-colors"
             onClick={() => setMobileOpen(v => !v)}
             aria-label="Toggle navigation"
           >
@@ -138,7 +141,7 @@ export default function Navbar() {
 
       {/* ── Mobile menu ── */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-white/10" style={{ backgroundColor: '#061230' }}>
+        <div className="xl:hidden border-t border-white/10" style={{ backgroundColor: '#061230' }}>
           <div className="px-4 py-4 space-y-1">
             {[
               { to: '/', label: 'Home', end: true },
@@ -146,6 +149,7 @@ export default function Navbar() {
               { to: '/sailing-schedule', label: 'Sailing Schedule' },
               { to: '/lead-time', label: 'Lead Time' },
               { to: '/notices', label: 'Notices' },
+              { to: '/careers', label: 'Careers' },
             ].map(({ to, label, end }) => (
               <NavLink key={to} to={to} end={end} className={mobileLinkCls}>
                 {label}

@@ -11,12 +11,18 @@ import {
     ArrowTopRightOnSquareIcon,
     Bars3Icon,
     XMarkIcon,
+    InboxIcon,
+    InformationCircleIcon,
+    BriefcaseIcon,
 } from '@heroicons/react/24/outline'
 
 const NAV = [
     { to: '/admin', label: 'Dashboard', icon: Squares2X2Icon, end: true },
+    { to: '/admin/enquiries', label: 'Enquiries', icon: InboxIcon },
+    { to: '/admin/about', label: 'About Us', icon: InformationCircleIcon },
     { to: '/admin/notices', label: 'Notices Board', icon: MegaphoneIcon },
     { to: '/admin/schedules', label: 'Sailing Schedule', icon: DocumentArrowDownIcon },
+    { to: '/admin/careers', label: 'Careers', icon: BriefcaseIcon },
     { to: '/admin/contact', label: 'Contact Details', icon: PhoneIcon },
 ]
 

@@ -39,9 +39,10 @@ The site runs at http://localhost:5173. The admin panel lives at `/admin`.
 3. Restart the dev server (`npm run dev`).
 
 > These two keys are safe for the browser — access is enforced by Row Level
-> Security in the database. **Never** put the `service_role` key in `.env.local`
-> or any frontend file. It is used only inside the Edge Function, where Supabase
-> injects it automatically.
+> Security in the database. **Never** put the `service_role` key in a `VITE_`
+> variable or any frontend file. It is only used server-side: by the Edge
+> Function (injected automatically) and by the `api/enquiry.js` Vercel function
+> (see section 3, step 5).
 
 For **production (Vercel)**, add the same two variables under
 **Project → Settings → Environment Variables**.
@@ -78,6 +79,26 @@ For **production (Vercel)**, add the same two variables under
 
 4. Go to `/admin/login`, sign in as the root user, and you're in.
 
+5. **Enquiry form (Contact page).** Submissions go to `api/enquiry.js`, a
+   Vercel serverless function that saves each enquiry to the `enquiries` table
+   (shown under **Admin → Enquiries**) and emails it via [Resend](https://resend.com).
+   In **Vercel → Project → Settings → Environment Variables** add:
+
+   | Variable | Value |
+   | --- | --- |
+   | `SUPABASE_SERVICE_ROLE_KEY` | Supabase → Project Settings → API → `service_role` |
+   | `RESEND_API_KEY` | Resend → API Keys |
+   | `ENQUIRY_TO_EMAIL` | Inbox that receives enquiries (comma-separate for several) |
+   | `ENQUIRY_FROM_EMAIL` | Sender, e.g. `Vision Total Logistics <noreply@yourdomain.com>` — the domain must be verified in Resend |
+
+   If only the Supabase key is set, enquiries are saved but not emailed; if
+   only Resend is set, they're emailed but not saved. `npm run dev` does not
+   run `/api` functions — use `npx vercel dev` to test the form locally.
+
+> Already ran an older `schema.sql`? Run it again — it is safe to re-run and
+> adds the new tables (`enquiries`, `about_content`, `leaders`, `testimonials`,
+> `achievements`, `jobs`) and the `media` storage bucket with placeholder content.
+
 ---
 
 ## 4. Roles & access
@@ -101,8 +122,11 @@ Each area maps to a public page — visible from the admin dashboard:
 
 | Admin page           | Public location                       | Editable |
 | -------------------- | ------------------------------------- | -------- |
+| **Enquiries**        | `/contact` form                       | Read enquiries & quotation requests, reply, archive, delete |
+| **About Us**         | `/about`                              | Mission & vision, leadership team, testimonials, achievements |
 | **Notices Board**    | `/notices`                            | Add / edit / delete announcements, category & colour, urgent flag, publish/hide |
 | **Sailing Schedule** | `/sailing-schedule`                   | Add / edit / delete cards, upload/replace PDFs, tag & colour, order |
+| **Careers**          | `/careers`                            | Add / edit / delete job openings, publish/hide |
 | **Contact Details**  | Footer · `/contact` · WhatsApp button | Address, phone, WhatsApp, email, office/warehouse hours, Facebook URL |
 | **Admin Users**      | — (root only)                         | View / create / change role / remove admins |
 
@@ -116,8 +140,11 @@ src/
   context/AuthContext.jsx    Session + role state
   hooks/useContent.js        Public data hooks (with fallback)
   content/defaults.js        Built-in fallback + seed content
+  content/services.js        Extra service pages (Transport, Customs, Project, Reefer)
   components/admin/          ProtectedRoute, AdminLayout, shared UI
-  pages/admin/               Login, Dashboard, Notices, Schedules, Contact, Users
+  pages/admin/               Login, Dashboard, Enquiries, About, Notices, Schedules, Careers, Contact, Users
+api/
+  enquiry.js                 Vercel function: saves + emails Contact form enquiries
 supabase/
   schema.sql                 Tables, RLS, storage, seed
   functions/manage-admins/   Edge Function for admin UAM

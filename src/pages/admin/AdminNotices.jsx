@@ -1,7 +1,7 @@
 import { useEffect, useState, useCallback } from 'react'
 import { supabase } from '../../lib/supabaseClient'
 import { mapNotice } from '../../hooks/useContent'
-import { BADGE_COLORS } from '../../content/defaults'
+import { BADGE_COLORS, NOTICE_CATEGORIES } from '../../content/defaults'
 import {
     PageHeader,
     Card,
@@ -24,7 +24,7 @@ import {
 
 const EMPTY = {
     date: new Date().toISOString().slice(0, 10),
-    category: '',
+    category: NOTICE_CATEGORIES[0],
     category_color: BADGE_COLORS[0].value,
     title: '',
     body: '',
@@ -86,6 +86,11 @@ export default function AdminNotices() {
         const val = e.target.type === 'checkbox' ? e.target.checked : e.target.value
         setForm((f) => ({ ...f, [key]: val }))
     }
+
+    const categoryOptions = [
+        ...(form.category && !NOTICE_CATEGORIES.includes(form.category) ? [form.category] : []),
+        ...NOTICE_CATEGORIES,
+    ].map((c) => ({ value: c, label: c }))
 
     const save = async (e) => {
         e.preventDefault()
@@ -186,7 +191,7 @@ export default function AdminNotices() {
                     <TextField label="Title" required value={form.title} onChange={setField('title')} placeholder="e.g. Updated Sailing Schedule — Q3 2025" />
                     <TextArea label="Body" required rows={5} value={form.body} onChange={setField('body')} placeholder="Announcement details…" />
                     <div className="grid grid-cols-2 gap-4">
-                        <TextField label="Category" required value={form.category} onChange={setField('category')} placeholder="e.g. Operations" />
+                        <SelectField label="Category" required value={form.category} onChange={setField('category')} options={categoryOptions} />
                         <TextField label="Date" required type="date" value={form.date} onChange={setField('date')} />
                     </div>
                     <SelectField label="Tag Colour" value={form.category_color} onChange={setField('category_color')} options={BADGE_COLORS} />

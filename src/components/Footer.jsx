@@ -1,18 +1,21 @@
 import { Link } from 'react-router-dom'
 import { EnvelopeIcon, PhoneIcon, MapPinIcon } from '@heroicons/react/24/outline'
 import { useContact } from '../hooks/useContent'
+import { EXTRA_SERVICES } from '../content/services'
 
 const NAV = {
   company: [
     { name: 'Home', href: '/' },
     { name: 'About Us', href: '/about' },
     { name: 'Notices Board', href: '/notices' },
+    { name: 'Careers', href: '/careers' },
     { name: 'Contact Us', href: '/contact' },
   ],
   services: [
     { name: 'Sea Freight', href: '/services/sea-freight' },
     { name: 'Air Freight', href: '/services/air-freight' },
     { name: 'Warehousing', href: '/services/warehousing' },
+    ...EXTRA_SERVICES.map((s) => ({ name: s.name, href: `/services/${s.slug}` })),
     { name: 'All Services', href: '/services' },
   ],
   resources: [

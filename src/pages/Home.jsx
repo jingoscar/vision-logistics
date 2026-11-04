@@ -9,7 +9,10 @@ import {
   MapPinIcon,
   ArrowRightIcon,
   PhoneIcon,
+  ChatBubbleLeftRightIcon,
+  DocumentTextIcon,
 } from '@heroicons/react/24/outline'
+import { openWhatsAppPanel } from '../lib/whatsapp'
 
 /* ── Indigo Cascade logo (matches /mockups Design D) ── */
 function AtomIcon({ height = '5.25rem', color = '#7ABDE0' }) {
@@ -107,12 +110,20 @@ export default function Home() {
               <ArrowRightIcon className="w-4 h-4" />
             </Link>
             <Link
-              to="/contact"
+              to="/contact?type=quotation#enquiry"
               className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-7 py-3.5 rounded-full border border-white/20 transition-all duration-200 hover:-translate-y-0.5"
             >
-              <PhoneIcon className="w-4 h-4" />
-              Get a Quote
+              <DocumentTextIcon className="w-4 h-4" />
+              Request for Quotation
             </Link>
+            <button
+              type="button"
+              onClick={openWhatsAppPanel}
+              className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-7 py-3.5 rounded-full border border-white/20 transition-all duration-200 hover:-translate-y-0.5"
+            >
+              <ChatBubbleLeftRightIcon className="w-4 h-4" />
+              Talk to Us
+            </button>
           </div>
         </div>
 

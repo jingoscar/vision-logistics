@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 import { useContactDirectory } from '../hooks/useContent'
+import { OPEN_WHATSAPP_EVENT } from '../lib/whatsapp'
 
 function WhatsAppIcon({ size = 28, fill = '#fff' }) {
   return (
@@ -21,6 +22,12 @@ export default function WhatsAppFloat() {
   const [open, setOpen] = useState(false)
   const ref = useRef(null)
   const { directory } = useContactDirectory()
+
+  useEffect(() => {
+    const openPanel = () => setOpen(true)
+    window.addEventListener(OPEN_WHATSAPP_EVENT, openPanel)
+    return () => window.removeEventListener(OPEN_WHATSAPP_EVENT, openPanel)
+  }, [])
 
   useEffect(() => {
     if (!open) return

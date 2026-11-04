@@ -5,6 +5,11 @@ import {
   DEFAULT_SCHEDULES,
   DEFAULT_CONTACT,
   DEFAULT_DIRECTORY,
+  DEFAULT_ABOUT,
+  DEFAULT_LEADERS,
+  DEFAULT_TESTIMONIALS,
+  DEFAULT_ACHIEVEMENTS,
+  DEFAULT_JOBS,
 } from '../content/defaults'
 
 /* ── Row → component-shape mappers (snake_case DB → camelCase UI) ── */
@@ -68,6 +73,104 @@ export function mapDirectory(rows) {
       wa: p.whatsapp || null,
     })),
   }))
+}
+
+export function mapAbout(row) {
+  return { mission: row.mission || '', vision: row.vision || '' }
+}
+
+export function mapLeader(row) {
+  return { id: row.id, name: row.name, role: row.role, bio: row.bio, photoUrl: row.photo_url || '' }
+}
+
+export function mapTestimonial(row) {
+  return { id: row.id, quote: row.quote, author: row.author, company: row.company, logoUrl: row.logo_url || '' }
+}
+
+export function mapAchievement(row) {
+  return { id: row.id, year: row.year, title: row.title, description: row.description }
+}
+
+export function mapJob(row) {
+  return {
+    id: row.id,
+    title: row.title,
+    location: row.location,
+    employmentType: row.employment_type,
+    description: row.description,
+    requirements: row.requirements,
+    applyEmail: row.apply_email || '',
+  }
+}
+
+function usePublishedList(table, fallback, mapper) {
+  const [items, setItems] = useState(fallback)
+  const [loading, setLoading] = useState(Boolean(supabase))
+
+  useEffect(() => {
+    if (!supabase) return
+    let active = true
+    ;(async () => {
+      const { data, error } = await supabase
+        .from(table)
+        .select('*')
+        .eq('published', true)
+        .order('sort_order', { ascending: true })
+      if (!active) return
+      if (!error && data) setItems(data.map(mapper))
+      setLoading(false)
+    })()
+    return () => {
+      active = false
+    }
+  }, [table, mapper])
+
+  return { items, loading }
+}
+
+export function useLeaders() {
+  const { items, loading } = usePublishedList('leaders', DEFAULT_LEADERS, mapLeader)
+  return { leaders: items, loading }
+}
+
+export function useTestimonials() {
+  const { items, loading } = usePublishedList('testimonials', DEFAULT_TESTIMONIALS, mapTestimonial)
+  return { testimonials: items, loading }
+}
+
+export function useAchievements() {
+  const { items, loading } = usePublishedList('achievements', DEFAULT_ACHIEVEMENTS, mapAchievement)
+  return { achievements: items, loading }
+}
+
+export function useJobs() {
+  const { items, loading } = usePublishedList('jobs', DEFAULT_JOBS, mapJob)
+  return { jobs: items, loading }
+}
+
+export function useAboutContent() {
+  const [about, setAbout] = useState(DEFAULT_ABOUT)
+  const [loading, setLoading] = useState(Boolean(supabase))
+
+  useEffect(() => {
+    if (!supabase) return
+    let active = true
+    ;(async () => {
+      const { data, error } = await supabase
+        .from('about_content')
+        .select('*')
+        .eq('id', 1)
+        .single()
+      if (!active) return
+      if (!error && data) setAbout(mapAbout(data))
+      setLoading(false)
+    })()
+    return () => {
+      active = false
+    }
+  }, [])
+
+  return { about, loading }
 }
 
 /**

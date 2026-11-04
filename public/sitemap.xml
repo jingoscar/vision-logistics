@@ -31,6 +31,26 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://visiongroup.com.my/services/transport-distribution</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://visiongroup.com.my/services/customs-brokerage</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://visiongroup.com.my/services/project-logistics</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://visiongroup.com.my/services/reefer</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://visiongroup.com.my/sailing-schedule</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -42,6 +62,11 @@
   </url>
   <url>
     <loc>https://visiongroup.com.my/notices</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://visiongroup.com.my/careers</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>

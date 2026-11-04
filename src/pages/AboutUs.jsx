@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import PageHero from '../components/PageHero'
+import { useAboutContent, useLeaders, useTestimonials, useAchievements } from '../hooks/useContent'
 import {
   BuildingOffice2Icon,
   CalendarDaysIcon,
@@ -8,6 +9,9 @@ import {
   TruckIcon,
   ShieldCheckIcon,
   ArrowRightIcon,
+  FlagIcon,
+  EyeIcon,
+  TrophyIcon,
 } from '@heroicons/react/24/outline'
 
 const MILESTONES = [
@@ -48,6 +52,11 @@ const QUICK_FACTS = [
 ]
 
 export default function AboutUs() {
+  const { about } = useAboutContent()
+  const { leaders } = useLeaders()
+  const { testimonials } = useTestimonials()
+  const { achievements } = useAchievements()
+
   return (
     <>
       <PageHero
@@ -110,6 +119,52 @@ export default function AboutUs() {
         </div>
       </section>
 
+      {/* ── Mission & Vision ── */}
+      {(about.mission || about.vision) && (
+        <section className="bg-stone-100 py-20 md:py-28">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {[
+                { icon: FlagIcon, label: 'Our Mission', text: about.mission },
+                { icon: EyeIcon, label: 'Our Vision', text: about.vision },
+              ].filter((b) => b.text).map(({ icon: Icon, label, text }) => (
+                <div key={label} className="bg-white rounded-2xl p-8 md:p-10 border border-stone-200">
+                  <div className="w-12 h-12 bg-stone-900 rounded-xl flex items-center justify-center mb-5">
+                    <Icon className="w-6 h-6 text-white" />
+                  </div>
+                  <h2 className="text-2xl font-extrabold mb-3" style={{ color: '#1c1917' }}>{label}</h2>
+                  <p className="text-stone-600 leading-relaxed text-sm md:text-base whitespace-pre-line">{text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ── Values ── */}
+      <section className="bg-white py-20 md:py-28">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-14">
+            <span className="text-stone-500 font-semibold text-sm uppercase tracking-widest">Our Promise</span>
+            <h2 className="mt-3 text-3xl font-extrabold" style={{ color: '#1c1917' }}>Our Core Values</h2>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {VALUES.map((v) => (
+              <div
+                key={v.title}
+                className="bg-stone-100 border border-stone-200 rounded-2xl p-7 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group"
+              >
+                <div className="w-12 h-12 bg-stone-200 group-hover:bg-stone-900 rounded-xl flex items-center justify-center mb-5 transition-colors duration-300">
+                  <v.icon className="w-6 h-6 text-stone-700 group-hover:text-white transition-colors duration-300" />
+                </div>
+                <h3 className="font-bold text-base mb-2" style={{ color: '#1c1917' }}>{v.title}</h3>
+                <p className="text-stone-500 text-sm leading-relaxed">{v.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ── Timeline ── */}
       <section className="bg-stone-100 py-20 md:py-28">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -137,29 +192,93 @@ export default function AboutUs() {
         </div>
       </section>
 
-      {/* ── Values ── */}
-      <section className="bg-white py-20 md:py-28">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-14">
-            <span className="text-stone-500 font-semibold text-sm uppercase tracking-widest">Our Promise</span>
-            <h2 className="mt-3 text-3xl font-extrabold" style={{ color: '#1c1917' }}>Our Core Values</h2>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {VALUES.map((v) => (
-              <div
-                key={v.title}
-                className="bg-stone-100 border border-stone-200 rounded-2xl p-7 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group"
-              >
-                <div className="w-12 h-12 bg-stone-200 group-hover:bg-stone-900 rounded-xl flex items-center justify-center mb-5 transition-colors duration-300">
-                  <v.icon className="w-6 h-6 text-stone-700 group-hover:text-white transition-colors duration-300" />
+      {/* ── Leadership ── */}
+      {leaders.length > 0 && (
+        <section className="bg-white py-20 md:py-28">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-14">
+              <span className="text-stone-500 font-semibold text-sm uppercase tracking-widest">Our People</span>
+              <h2 className="mt-3 text-3xl font-extrabold" style={{ color: '#1c1917' }}>Our Leadership Team</h2>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {leaders.map((l) => (
+                <div key={l.id} className="bg-stone-100 border border-stone-200 rounded-2xl p-7 text-center">
+                  {l.photoUrl ? (
+                    <img
+                      src={l.photoUrl}
+                      alt={l.name}
+                      loading="lazy"
+                      className="w-28 h-28 rounded-full object-cover mx-auto mb-5 border-4 border-white shadow"
+                    />
+                  ) : (
+                    <div className="w-28 h-28 rounded-full bg-stone-300 mx-auto mb-5 flex items-center justify-center border-4 border-white shadow">
+                      <UserGroupIcon className="w-10 h-10 text-stone-500" />
+                    </div>
+                  )}
+                  <h3 className="font-bold text-base" style={{ color: '#1c1917' }}>{l.name}</h3>
+                  <p className="text-xs font-semibold text-stone-500 uppercase tracking-wide mt-1 mb-3">{l.role}</p>
+                  {l.bio && <p className="text-stone-500 text-sm leading-relaxed whitespace-pre-line">{l.bio}</p>}
                 </div>
-                <h3 className="font-bold text-base mb-2" style={{ color: '#1c1917' }}>{v.title}</h3>
-                <p className="text-stone-500 text-sm leading-relaxed">{v.desc}</p>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
+
+      {/* ── Testimonials ── */}
+      {testimonials.length > 0 && (
+        <section className="bg-stone-100 py-20 md:py-28">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-14">
+              <span className="text-stone-500 font-semibold text-sm uppercase tracking-widest">Testimonials</span>
+              <h2 className="mt-3 text-3xl font-extrabold" style={{ color: '#1c1917' }}>Our Happy Customers</h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {testimonials.map((t) => (
+                <figure key={t.id} className="bg-white border border-stone-200 rounded-2xl p-7 flex flex-col">
+                  <span className="text-5xl leading-none font-extrabold text-stone-300" aria-hidden="true">&ldquo;</span>
+                  <blockquote className="text-stone-600 text-sm leading-relaxed flex-1 whitespace-pre-line">{t.quote}</blockquote>
+                  <figcaption className="flex items-center gap-3 mt-6 pt-5 border-t border-stone-100">
+                    {t.logoUrl && (
+                      <img src={t.logoUrl} alt={t.company} loading="lazy" className="h-10 w-10 object-contain flex-shrink-0" />
+                    )}
+                    <div>
+                      <p className="font-bold text-sm" style={{ color: '#1c1917' }}>{t.author}</p>
+                      {t.company && <p className="text-xs text-stone-500">{t.company}</p>}
+                    </div>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ── Achievements ── */}
+      {achievements.length > 0 && (
+        <section className="bg-white py-20 md:py-28">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-14">
+              <span className="text-stone-500 font-semibold text-sm uppercase tracking-widest">Recognition</span>
+              <h2 className="mt-3 text-3xl font-extrabold" style={{ color: '#1c1917' }}>Our Achievements</h2>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {achievements.map((a) => (
+                <div key={a.id} className="bg-stone-100 border border-stone-200 rounded-2xl p-7">
+                  <div className="flex items-center justify-between mb-5">
+                    <div className="w-12 h-12 bg-stone-900 rounded-xl flex items-center justify-center">
+                      <TrophyIcon className="w-6 h-6 text-white" />
+                    </div>
+                    {a.year && <span className="text-xs font-bold text-stone-500 uppercase tracking-widest">{a.year}</span>}
+                  </div>
+                  <h3 className="font-bold text-base mb-2" style={{ color: '#1c1917' }}>{a.title}</h3>
+                  {a.description && <p className="text-stone-500 text-sm leading-relaxed">{a.description}</p>}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ── CTA ── */}
       <section

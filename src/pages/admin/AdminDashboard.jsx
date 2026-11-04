@@ -8,6 +8,9 @@ import {
     UsersIcon,
     ArrowRightIcon,
     PencilSquareIcon,
+    InboxIcon,
+    InformationCircleIcon,
+    BriefcaseIcon,
 } from '@heroicons/react/24/outline'
 
 /*
@@ -15,6 +18,20 @@ import {
  * so the editable surface of the site is obvious at a glance.
  */
 const SECTIONS = [
+    {
+        to: '/admin/enquiries',
+        icon: InboxIcon,
+        title: 'Enquiries',
+        page: 'Contact page form',
+        edits: ['Read enquiries & quotation requests', 'Reply by email or phone', 'Archive or delete'],
+    },
+    {
+        to: '/admin/about',
+        icon: InformationCircleIcon,
+        title: 'About Us',
+        page: 'Public page: /about',
+        edits: ['Mission & vision', 'Leadership team', 'Testimonials', 'Achievements'],
+    },
     {
         to: '/admin/notices',
         icon: MegaphoneIcon,
@@ -28,6 +45,13 @@ const SECTIONS = [
         title: 'Sailing Schedule',
         page: 'Public page: /sailing-schedule',
         edits: ['Add / edit / delete schedule cards', 'Upload / replace PDF files', 'Tag label & colour', 'Reorder cards'],
+    },
+    {
+        to: '/admin/careers',
+        icon: BriefcaseIcon,
+        title: 'Careers',
+        page: 'Public page: /careers',
+        edits: ['Add / edit / delete job openings', 'Requirements & apply email', 'Publish or hide'],
     },
     {
         to: '/admin/contact',

@@ -32,7 +32,7 @@ export const DEFAULT_NOTICES = [
   {
     id: 'seed-3',
     date: '2025-04-20',
-    category: 'Holiday Notice',
+    category: 'Public Holiday / Office Closure',
     categoryColor: 'bg-amber-100 text-amber-700',
     title: 'Hari Raya Aidilfitri — Office Closure',
     body: 'Our office and warehouse will be closed from 30 March to 5 April 2025 for Hari Raya Aidilfitri. We will resume normal operations on 6 April 2025. Cargo cut-offs may be adjusted — please check with our team in advance.',
@@ -79,7 +79,7 @@ export const DEFAULT_SCHEDULES = [
   },
   {
     id: 'seed-4',
-    title: 'FCL Frozen & Chill Schedule',
+    title: 'FCL Reefer & Chill Schedule',
     desc: 'Full container load reefer (frozen & chilled) sailing schedule for direct FCL shipments to East Malaysia.',
     images: ['/schedules/fcl-reefer-chill.svg', '/schedules/fcl-reefer-chill-2.svg'],
     file: '/schedules/fcl-reefer-chill.svg',
@@ -158,4 +158,51 @@ export const BADGE_COLORS = [
   { label: 'Amber', value: 'bg-amber-100 text-amber-700' },
   { label: 'Red', value: 'bg-red-100 text-red-700' },
   { label: 'Green', value: 'bg-green-100 text-green-700' },
+]
+
+export const NOTICE_CATEGORIES = [
+  'Important Notice',
+  'Public Holiday / Office Closure',
+  'Operations',
+  'Rates',
+  'Alert',
+]
+
+// About Us + Careers placeholders (match the seed rows in supabase/schema.sql).
+export const DEFAULT_ABOUT = {
+  mission: '[Placeholder] Our mission statement — what Vision Total Logistics does and for whom.',
+  vision: '[Placeholder] Our vision statement — where Vision Total Logistics aims to be in the future.',
+}
+
+export const DEFAULT_LEADERS = [
+  { id: 'seed-leader-1', name: '[Placeholder] Leader Name', role: '[Placeholder] Managing Director', bio: '[Placeholder] Short biography.', photoUrl: '' },
+  { id: 'seed-leader-2', name: '[Placeholder] Leader Name', role: '[Placeholder] Operations Director', bio: '[Placeholder] Short biography.', photoUrl: '' },
+  { id: 'seed-leader-3', name: '[Placeholder] Leader Name', role: '[Placeholder] Sales Director', bio: '[Placeholder] Short biography.', photoUrl: '' },
+]
+
+export const DEFAULT_TESTIMONIALS = [1, 2, 3].map((n) => ({
+  id: `seed-testimonial-${n}`,
+  quote: '[Placeholder] Customer testimonial describing their experience with our services.',
+  author: '[Placeholder] Customer Name',
+  company: '[Placeholder] Company Name',
+  logoUrl: '',
+}))
+
+export const DEFAULT_ACHIEVEMENTS = [1, 2, 3].map((n) => ({
+  id: `seed-achievement-${n}`,
+  year: '[Year]',
+  title: '[Placeholder] Achievement or award title',
+  description: '[Placeholder] Short description of the achievement.',
+}))
+
+export const DEFAULT_JOBS = [
+  {
+    id: 'seed-job-1',
+    title: '[Placeholder] Job Title',
+    location: 'Klang, Selangor',
+    employmentType: 'Full-time',
+    description: '[Placeholder] Short description of the role and its responsibilities.',
+    requirements: '[Placeholder] Requirement one\n[Placeholder] Requirement two\n[Placeholder] Requirement three',
+    applyEmail: '',
+  },
 ]

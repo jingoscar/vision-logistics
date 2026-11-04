@@ -137,6 +137,83 @@ create table if not exists public.contact_people (
 create index if not exists contact_people_department_id_idx
   on public.contact_people (department_id);
 
+-- ----------------------------------------------------------------------------
+-- 6. ABOUT US  (mission/vision single row + leadership, testimonials, achievements)
+-- ----------------------------------------------------------------------------
+create table if not exists public.about_content (
+  id         integer primary key default 1 check (id = 1),
+  mission    text not null default '',
+  vision     text not null default '',
+  updated_at timestamptz not null default now()
+);
+
+create table if not exists public.leaders (
+  id         uuid primary key default gen_random_uuid(),
+  name       text not null default '',
+  role       text not null default '',
+  bio        text not null default '',
+  photo_url  text not null default '',
+  sort_order integer not null default 0,
+  published  boolean not null default true,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.testimonials (
+  id         uuid primary key default gen_random_uuid(),
+  quote      text not null default '',
+  author     text not null default '',
+  company    text not null default '',
+  logo_url   text not null default '',
+  sort_order integer not null default 0,
+  published  boolean not null default true,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.achievements (
+  id          uuid primary key default gen_random_uuid(),
+  year        text not null default '',
+  title       text not null default '',
+  description text not null default '',
+  sort_order  integer not null default 0,
+  published   boolean not null default true,
+  created_at  timestamptz not null default now()
+);
+
+-- ----------------------------------------------------------------------------
+-- 7. CAREERS
+-- ----------------------------------------------------------------------------
+create table if not exists public.jobs (
+  id              uuid primary key default gen_random_uuid(),
+  title           text not null default '',
+  location        text not null default '',
+  employment_type text not null default '',
+  description     text not null default '',
+  requirements    text not null default '',
+  apply_email     text not null default '',
+  sort_order      integer not null default 0,
+  published       boolean not null default true,
+  created_at      timestamptz not null default now()
+);
+
+-- ----------------------------------------------------------------------------
+-- 8. ENQUIRIES  (inserted only by the /api/enquiry Vercel function)
+-- ----------------------------------------------------------------------------
+create table if not exists public.enquiries (
+  id         uuid primary key default gen_random_uuid(),
+  type       text not null default 'general' check (type in ('general', 'quotation')),
+  name       text not null,
+  company    text not null default '',
+  email      text not null,
+  phone      text not null default '',
+  service    text not null default '',
+  message    text not null,
+  status     text not null default 'new' check (status in ('new', 'read', 'archived')),
+  created_at timestamptz not null default now()
+);
+
+create index if not exists enquiries_created_at_idx
+  on public.enquiries (created_at desc);
+
 -- ============================================================================
 --  ROW LEVEL SECURITY
 -- ============================================================================
@@ -146,6 +223,12 @@ alter table public.schedules           enable row level security;
 alter table public.contact_details     enable row level security;
 alter table public.contact_departments enable row level security;
 alter table public.contact_people      enable row level security;
+alter table public.about_content       enable row level security;
+alter table public.leaders             enable row level security;
+alter table public.testimonials        enable row level security;
+alter table public.achievements        enable row level security;
+alter table public.jobs                enable row level security;
+alter table public.enquiries           enable row level security;
 
 -- ---- profiles ----
 drop policy if exists "profiles self or root read" on public.profiles;
@@ -219,6 +302,73 @@ create policy "people admin write"
   using (public.current_role() in ('root', 'admin'))
   with check (public.current_role() in ('root', 'admin'));
 
+-- ---- about_content ----
+drop policy if exists "about read" on public.about_content;
+create policy "about read"
+  on public.about_content for select
+  using (true);
+
+drop policy if exists "about admin write" on public.about_content;
+create policy "about admin write"
+  on public.about_content for all
+  using (public.current_role() in ('root', 'admin'))
+  with check (public.current_role() in ('root', 'admin'));
+
+-- ---- leaders ----
+drop policy if exists "leaders read" on public.leaders;
+create policy "leaders read"
+  on public.leaders for select
+  using (published = true or public.current_role() in ('root', 'admin'));
+
+drop policy if exists "leaders admin write" on public.leaders;
+create policy "leaders admin write"
+  on public.leaders for all
+  using (public.current_role() in ('root', 'admin'))
+  with check (public.current_role() in ('root', 'admin'));
+
+-- ---- testimonials ----
+drop policy if exists "testimonials read" on public.testimonials;
+create policy "testimonials read"
+  on public.testimonials for select
+  using (published = true or public.current_role() in ('root', 'admin'));
+
+drop policy if exists "testimonials admin write" on public.testimonials;
+create policy "testimonials admin write"
+  on public.testimonials for all
+  using (public.current_role() in ('root', 'admin'))
+  with check (public.current_role() in ('root', 'admin'));
+
+-- ---- achievements ----
+drop policy if exists "achievements read" on public.achievements;
+create policy "achievements read"
+  on public.achievements for select
+  using (published = true or public.current_role() in ('root', 'admin'));
+
+drop policy if exists "achievements admin write" on public.achievements;
+create policy "achievements admin write"
+  on public.achievements for all
+  using (public.current_role() in ('root', 'admin'))
+  with check (public.current_role() in ('root', 'admin'));
+
+-- ---- jobs ----
+drop policy if exists "jobs read" on public.jobs;
+create policy "jobs read"
+  on public.jobs for select
+  using (published = true or public.current_role() in ('root', 'admin'));
+
+drop policy if exists "jobs admin write" on public.jobs;
+create policy "jobs admin write"
+  on public.jobs for all
+  using (public.current_role() in ('root', 'admin'))
+  with check (public.current_role() in ('root', 'admin'));
+
+-- ---- enquiries (no public access; the Vercel function uses the service role) ----
+drop policy if exists "enquiries admin all" on public.enquiries;
+create policy "enquiries admin all"
+  on public.enquiries for all
+  using (public.current_role() in ('root', 'admin'))
+  with check (public.current_role() in ('root', 'admin'));
+
 -- ============================================================================
 --  STORAGE: bucket for schedule PDFs
 -- ============================================================================
@@ -246,6 +396,31 @@ create policy "schedules storage admin delete"
   on storage.objects for delete to authenticated
   using (bucket_id = 'schedules' and public.current_role() in ('root', 'admin'));
 
+-- Bucket for leader photos and testimonial logos.
+insert into storage.buckets (id, name, public)
+values ('media', 'media', true)
+on conflict (id) do nothing;
+
+drop policy if exists "media storage public read" on storage.objects;
+create policy "media storage public read"
+  on storage.objects for select
+  using (bucket_id = 'media');
+
+drop policy if exists "media storage admin write" on storage.objects;
+create policy "media storage admin write"
+  on storage.objects for insert to authenticated
+  with check (bucket_id = 'media' and public.current_role() in ('root', 'admin'));
+
+drop policy if exists "media storage admin update" on storage.objects;
+create policy "media storage admin update"
+  on storage.objects for update to authenticated
+  using (bucket_id = 'media' and public.current_role() in ('root', 'admin'));
+
+drop policy if exists "media storage admin delete" on storage.objects;
+create policy "media storage admin delete"
+  on storage.objects for delete to authenticated
+  using (bucket_id = 'media' and public.current_role() in ('root', 'admin'));
+
 -- ============================================================================
 --  SEED DATA  (matches the site's built-in fallback content)
 -- ============================================================================
@@ -259,7 +434,7 @@ select * from (values
    'Fuel Surcharge Adjustment — Effective 1 July 2025',
    'Please be advised that a fuel surcharge adjustment will take effect from 1 July 2025. This applies to all sea freight LCL and FCL shipments. Our sales team will reach out to affected customers with revised rates.',
    false, true),
-  ('2025-04-20'::date, 'Holiday Notice', 'bg-amber-100 text-amber-700',
+  ('2025-04-20'::date, 'Public Holiday / Office Closure', 'bg-amber-100 text-amber-700',
    'Hari Raya Aidilfitri — Office Closure',
    'Our office and warehouse will be closed from 30 March to 5 April 2025 for Hari Raya Aidilfitri. We will resume normal operations on 6 April 2025. Cargo cut-offs may be adjusted — please check with our team in advance.',
    false, true),
@@ -284,7 +459,7 @@ select * from (values
    'Full container load (FCL) dry cargo sailing schedule for direct Port Klang to Sabah & Sarawak services.',
    'FCL', 'bg-indigo-100 text-indigo-700', '/schedules/fcl-dry-ambient.svg',
    array['/schedules/fcl-dry-ambient.svg', '/schedules/fcl-dry-ambient-2.svg'], 2),
-  ('FCL Frozen & Chill Schedule',
+  ('FCL Reefer & Chill Schedule',
    'Full container load reefer (frozen & chilled) sailing schedule for direct FCL shipments to East Malaysia.',
    'FCL Reefer', 'bg-teal-100 text-teal-700', '/schedules/fcl-reefer-chill.svg',
    array['/schedules/fcl-reefer-chill.svg', '/schedules/fcl-reefer-chill-2.svg'], 3)
@@ -348,6 +523,47 @@ begin
       (d_sales, 'Billy Yap', '010-8204 943',  'sales@visiontotallogistics.com.my',      '60108204943', 2);
   end if;
 end $$;
+
+-- About Us + Careers placeholders. Replace them from the admin panel.
+insert into public.about_content (id, mission, vision)
+values (
+  1,
+  '[Placeholder] Our mission statement — what Vision Total Logistics does and for whom.',
+  '[Placeholder] Our vision statement — where Vision Total Logistics aims to be in the future.'
+)
+on conflict (id) do nothing;
+
+insert into public.leaders (name, role, bio, sort_order)
+select * from (values
+  ('[Placeholder] Leader Name', '[Placeholder] Managing Director', '[Placeholder] Short biography.', 0),
+  ('[Placeholder] Leader Name', '[Placeholder] Operations Director', '[Placeholder] Short biography.', 1),
+  ('[Placeholder] Leader Name', '[Placeholder] Sales Director', '[Placeholder] Short biography.', 2)
+) as v(name, role, bio, sort_order)
+where not exists (select 1 from public.leaders);
+
+insert into public.testimonials (quote, author, company, sort_order)
+select * from (values
+  ('[Placeholder] Customer testimonial describing their experience with our services.', '[Placeholder] Customer Name', '[Placeholder] Company Name', 0),
+  ('[Placeholder] Customer testimonial describing their experience with our services.', '[Placeholder] Customer Name', '[Placeholder] Company Name', 1),
+  ('[Placeholder] Customer testimonial describing their experience with our services.', '[Placeholder] Customer Name', '[Placeholder] Company Name', 2)
+) as v(quote, author, company, sort_order)
+where not exists (select 1 from public.testimonials);
+
+insert into public.achievements (year, title, description, sort_order)
+select * from (values
+  ('[Year]', '[Placeholder] Achievement or award title', '[Placeholder] Short description of the achievement.', 0),
+  ('[Year]', '[Placeholder] Achievement or award title', '[Placeholder] Short description of the achievement.', 1),
+  ('[Year]', '[Placeholder] Achievement or award title', '[Placeholder] Short description of the achievement.', 2)
+) as v(year, title, description, sort_order)
+where not exists (select 1 from public.achievements);
+
+insert into public.jobs (title, location, employment_type, description, requirements, sort_order)
+select * from (values
+  ('[Placeholder] Job Title', 'Klang, Selangor', 'Full-time',
+   '[Placeholder] Short description of the role and its responsibilities.',
+   E'[Placeholder] Requirement one\n[Placeholder] Requirement two\n[Placeholder] Requirement three', 0)
+) as v(title, location, employment_type, description, requirements, sort_order)
+where not exists (select 1 from public.jobs);
 
 -- ============================================================================
 --  BOOTSTRAP THE ROOT USER
